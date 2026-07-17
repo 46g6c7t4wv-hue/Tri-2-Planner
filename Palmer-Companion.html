@@ -1,0 +1,3381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Palmer Companion</title>
+<meta name="description" content="An illustrated coastal-botanical planner for chiropractic school." />
+<style>
+/* ============================================================
+   Palmer Companion V3 — Illustrated Heirloom Journal
+   Converted from the approved static mockup (v3, heirloom pass)
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Jost:wght@300;400;500;600&family=Sacramento&family=Caveat:wght@500;700&display=swap');
+
+* { box-sizing: border-box; }
+
+:root {
+  --outer-paper: #e9dfc4;
+  --paper: #faf5ea;
+  --paper-deep: #f1e9d6;
+  --paper-warm: #f6efdf;
+  --card: #fffcf5;
+  --card-border: #e8dfc8;
+  --card-border-soft: #ece3cc;
+  --frame-border: #d9c9a0;
+
+  --ink: #372f22;
+  --ink-soft: #6b6152;
+  --ink-faint: #9c9280;
+  --ink-whisper: #b8ae9b;
+  --ink-warm: #4a3d28;
+  --thread: #b89b6a;
+
+  --seaglass: #86ab97;
+  --seaglass-deep: #557a63;
+  --seaglass-bg: #e6f0e8;
+
+  --sage: #a7af86;
+  --sage-deep: #6f7852;
+  --sage-bg: #edf0dd;
+
+  --dustyblue: #8ba7b9;
+  --dustyblue-deep: #4f7286;
+  --dustyblue-bg: #e3edf1;
+
+  --coral: #dd977f;
+  --coral-deep: #b56147;
+  --coral-bg: #f8e6de;
+
+  --sand: #d6b981;
+  --sand-deep: #a17f3f;
+  --sand-bg: #f4ead2;
+
+  --porcelain-blue: #3d6a86;
+  --good: #6f9c7d;
+  --warn: #a17f3f;
+  --danger: #b5624a;
+
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Jost', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-script: 'Sacramento', cursive;
+  --font-hand: 'Caveat', cursive;
+
+  --linen-shadow: 0 1px 2px rgba(94,74,42,0.05), 0 8px 22px rgba(94,74,42,0.08);
+  --linen-shadow-lift: 0 10px 24px rgba(94,74,42,0.12), 0 24px 48px rgba(94,74,42,0.14);
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+body[data-theme="dusk"] {
+  --outer-paper: #1b2320;
+  --paper: #23302c;
+  --paper-deep: #1c2622;
+  --paper-warm: #263630;
+  --card: #2a3833;
+  --card-border: #3c4c45;
+  --card-border-soft: #35443e;
+  --frame-border: #4a5a52;
+  --ink: #f2ead9;
+  --ink-soft: #cdc3ab;
+  --ink-faint: #9aa89f;
+  --ink-whisper: #7c8b81;
+  --ink-warm: #f2ead9;
+}
+
+html, body {
+  margin: 0; padding: 0;
+  background: var(--outer-paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  transition: background 0.4s var(--ease-soft), color 0.4s var(--ease-soft);
+}
+
+h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 600; color: var(--ink); margin: 0 0 0.3em 0; }
+p { line-height: 1.65; margin: 0 0 0.8em 0; color: var(--ink-soft); }
+a { color: var(--seaglass-deep); text-decoration: none; }
+a:hover { text-decoration: underline; }
+button, input, select, textarea { font-family: var(--font-body); }
+::selection { background: var(--sand-bg); }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--card-border); border-radius: 10px; }
+
+#leafField { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.floating-leaf { position: absolute; opacity: 0.08; color: var(--seaglass-deep); animation: driftLeaf linear infinite; }
+@keyframes driftLeaf { 0% { transform: translate(0,0) rotate(0deg); } 50% { transform: translate(18px,40vh) rotate(180deg); } 100% { transform: translate(-8px,100vh) rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .floating-leaf { animation: none; } }
+
+/* ============================================================
+   Outer frame — matches approved mockup exactly
+   ============================================================ */
+
+.frame-outer { padding: 26px 18px 50px; min-height: 100vh; position: relative; z-index: 1; }
+
+.frame {
+  max-width: 1440px;
+  margin: 0 auto;
+  position: relative;
+  background:
+    radial-gradient(ellipse 900px 700px at 0% 0%, rgba(143,174,156,0.14), transparent 50%),
+    radial-gradient(ellipse 800px 700px at 100% 0%, rgba(221,151,127,0.14), transparent 50%),
+    radial-gradient(ellipse 900px 700px at 10% 100%, rgba(139,167,185,0.12), transparent 50%),
+    radial-gradient(ellipse 700px 600px at 95% 100%, rgba(214,185,129,0.16), transparent 50%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.4 0 0 0 0 0.33 0 0 0 0 0.18 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E"),
+    var(--paper);
+  border-radius: 6px;
+  border: 10px double var(--frame-border);
+  box-shadow: 0 40px 90px rgba(70,54,26,0.22);
+  overflow: hidden;
+}
+
+.corner-flourish { position: absolute; width: 130px; height: 130px; z-index: 6; pointer-events: none; opacity: 0.85; }
+.corner-tl { top: -6px; left: -6px; }
+.corner-tr { top: -6px; right: -6px; transform: scaleX(-1); }
+.corner-bl { bottom: -6px; left: -6px; transform: scaleY(-1); }
+.corner-br { bottom: -6px; right: -6px; transform: scale(-1,-1); }
+
+.layout { display: grid; grid-template-columns: 270px 1fr; position: relative; min-height: 100vh; }
+
+/* ============================================================
+   Sidebar
+   ============================================================ */
+
+.sidebar {
+  background: linear-gradient(180deg, rgba(255,253,246,0.65), rgba(238,229,207,0.85));
+  border-right: 1px solid var(--card-border-soft);
+  padding: 24px 18px;
+  display: flex; flex-direction: column;
+}
+.linen-overlay {
+  position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 0.05;
+  background-image:
+    repeating-linear-gradient(0deg, var(--ink-soft) 0, var(--ink-soft) 1px, transparent 1px, transparent 3px),
+    repeating-linear-gradient(90deg, var(--ink-soft) 0, var(--ink-soft) 1px, transparent 1px, transparent 3px);
+}
+.side-fern-bg { position: absolute; bottom: -40px; left: -50px; width: 300px; opacity: 0.14; z-index: 0; pointer-events: none; }
+.side-content { position: relative; z-index: 1; display: flex; flex-direction: column; flex: 1; min-height: 0; }
+
+.brand {
+  display: flex; align-items: center; gap: 11px;
+  padding: 0 0 14px 0; margin-bottom: 10px;
+  border-bottom: 1.5px solid var(--frame-border); position: relative;
+}
+.brand-mark {
+  width: 42px; height: 42px; border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #dcebe0, #cfe4d5);
+  display: flex; align-items: center; justify-content: center;
+  color: #4a6b58; box-shadow: 0 3px 10px rgba(94,74,42,0.12);
+  border: 2px solid var(--card); flex-shrink: 0;
+}
+.brand-text h1 { font-size: 22px; font-weight: 700; line-height: 1.05; }
+.brand-text span { font-size: 10.5px; color: var(--ink-faint); letter-spacing: 0.8px; text-transform: uppercase; }
+
+.washi { position: absolute; height: 24px; opacity: 0.85; z-index: 3; box-shadow: 0 2px 4px rgba(0,0,0,0.08); }
+.washi-coral { background-color: #e2a993; background-image: repeating-linear-gradient(45deg, transparent, transparent 6px, rgba(255,255,255,0.5) 6px, rgba(255,255,255,0.5) 9px); }
+.pressed-fern { position: absolute; z-index: 2; opacity: 0.9; filter: drop-shadow(1px 2px 2px rgba(90,74,42,0.15)); pointer-events: none; }
+.sidebar-bird { position: absolute; z-index: 4; opacity: 0.85; pointer-events: none; }
+
+.nav-item {
+  display: flex; align-items: center; gap: 10px; padding: 6.5px 11px;
+  border-radius: 11px; cursor: pointer; color: var(--ink-soft); font-size: 13.2px;
+  transition: background 0.2s var(--ease-soft), color 0.2s var(--ease-soft), transform 0.15s var(--ease-spring);
+  margin-bottom: 1px; user-select: none; position: relative;
+}
+.nav-item:hover { background: rgba(255,255,255,0.6); color: var(--ink); transform: translateX(2px); }
+body[data-theme="dusk"] .nav-item:hover { background: rgba(255,255,255,0.06); }
+.nav-item.active { background: var(--card); color: var(--ink); box-shadow: var(--linen-shadow); font-weight: 500; }
+.nav-item.active::before { content: ''; position: absolute; left: -18px; top: 50%; transform: translateY(-50%); width: 4px; height: 16px; background: var(--seaglass); border-radius: 4px; }
+.nav-item .nav-icon { width: 16px; height: 16px; flex-shrink: 0; opacity: 0.85; }
+.nav-label { font-size: 9.5px; text-transform: uppercase; letter-spacing: 1.2px; color: var(--ink-whisper); padding: 9px 11px 4px; }
+
+.sidebar-tools { display: flex; gap: 6px; padding: 8px 6px; margin-top: 4px; }
+.tool-btn {
+  flex: 1; background: var(--card); border: 1px solid var(--card-border-soft); border-radius: 10px;
+  padding: 6px 0; display: flex; align-items: center; justify-content: center;
+  cursor: pointer; color: var(--ink-soft); transition: all 0.2s var(--ease-soft);
+}
+.tool-btn:hover { box-shadow: var(--linen-shadow); transform: translateY(-1px); color: var(--ink); }
+.tool-btn svg { width: 15px; height: 15px; }
+.tool-btn.is-on { background: var(--seaglass-bg); color: var(--seaglass-deep); border-color: var(--seaglass); }
+
+.handwritten-note { font-family: var(--font-hand); font-weight: 700; font-size: 15.5px; color: #8a5a3f; transform: rotate(-3deg); line-height: 1.18; padding: 0 4px; }
+
+.recipe-tag {
+  background: #fdf8ea; border: 1px solid var(--frame-border); border-radius: 3px;
+  padding: 9px 13px 8px; margin-top: 12px; transform: rotate(-1.5deg);
+  box-shadow: 0 4px 10px rgba(90,74,42,0.10); position: relative;
+}
+.recipe-tag::before { content: ''; position: absolute; top: -5px; left: 50%; transform: translateX(-50%); width: 9px; height: 9px; border-radius: 50%; background: var(--danger); box-shadow: 0 1px 2px rgba(0,0,0,0.25); }
+.recipe-tag h4 { font-size: 12.5px; font-weight: 600; color: var(--ink-warm); text-align: center; margin-bottom: 3px; padding-bottom: 3px; border-bottom: 1.5px double var(--frame-border); }
+.recipe-tag p { font-size: 9.5px; color: var(--warn); text-align: center; line-height: 1.45; font-style: italic; margin: 0; }
+
+.sidebar-footer { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--card-border-soft); font-size: 9.5px; color: var(--ink-whisper); font-style: italic; line-height: 1.5; }
+
+/* ============================================================
+   Main content
+   ============================================================ */
+
+.main { padding: 40px 44px 60px; position: relative; min-width: 0; }
+
+.page { display: none; }
+.page.active { display: block; animation: pageIn 0.5s var(--ease-soft); }
+@keyframes pageIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+.reveal { animation: revealUp 0.55s var(--ease-soft) both; }
+@keyframes revealUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+
+.page-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 26px; gap: 20px; flex-wrap: wrap; }
+.page-header h2 { font-size: 32px; }
+.page-subtitle { font-style: italic; color: var(--ink-faint); font-size: 14.5px; margin: 0; }
+
+.torn-divider { height: 32px; margin: 8px 0 30px; position: relative; }
+.torn-divider svg { width: 100%; height: 100%; display: block; }
+
+/* ============================================================
+   Cards — paper/index-card language (not rounded-modern)
+   ============================================================ */
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 4px;
+  padding: 22px 24px;
+  box-shadow: var(--linen-shadow);
+  position: relative;
+  transition: transform 0.25s var(--ease-soft), box-shadow 0.25s var(--ease-soft);
+}
+.card.hoverable:hover { transform: translateY(-3px); box-shadow: var(--linen-shadow-lift); }
+.card.inset-rule::after { content: ''; position: absolute; inset: 6px; border: 1px solid var(--card-border-soft); pointer-events: none; }
+
+.card-quiet { background: transparent; border: 1px dashed var(--card-border); border-radius: 4px; padding: 20px 22px; }
+
+.section-title { font-family: var(--font-display); font-size: 19px; font-weight: 600; color: var(--ink-warm); margin-bottom: 14px; display: flex; align-items: center; gap: 9px; }
+.section-title .sti { width: 18px; height: 18px; color: #8a5a3f; opacity: 0.8; flex-shrink: 0; }
+
+.grid { display: grid; gap: 18px; }
+.grid-2 { grid-template-columns: repeat(2, 1fr); }
+.grid-3 { grid-template-columns: repeat(3, 1fr); }
+.grid-4 { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 1180px) { .grid-4 { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 980px) { .grid-4 { grid-template-columns: repeat(2, 1fr); } .grid-3 { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px) { .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; } }
+
+/* ---- Feature / stat cards ---- */
+
+.stat-card, .fcard {
+  background: var(--card); border: 1px solid var(--card-border); border-radius: 4px;
+  padding: 20px 22px; box-shadow: var(--linen-shadow); position: relative; overflow: visible;
+  transition: transform 0.25s var(--ease-soft), box-shadow 0.25s var(--ease-soft);
+}
+.fcard::after { content: ''; position: absolute; inset: 6px; border: 1px solid var(--card-border-soft); pointer-events: none; }
+.stat-card:hover, .fcard:hover { transform: translateY(-3px); box-shadow: var(--linen-shadow-lift); }
+.fcard .fc-emoji, .stat-card .stat-icon-emoji { font-size: 19px; display: block; margin-bottom: 8px; }
+.stat-card .stat-label, .fcard .fc-label { font-size: 11px; color: var(--ink-faint); text-transform: uppercase; letter-spacing: 0.6px; font-weight: 500; margin-bottom: 7px; }
+.stat-card .stat-value, .fcard .fc-value { font-family: var(--font-display); font-size: 28px; font-weight: 700; color: var(--ink); line-height: 1.1; }
+.stat-card .stat-sub, .fcard .fc-sub { font-size: 12px; color: var(--ink-faint); margin-top: 6px; }
+.fcard .corner-sprig { position: absolute; bottom: -14px; right: -14px; width: 56px; opacity: 0.85; z-index: 2; pointer-events: none; }
+
+.note-tag {
+  position: absolute; top: -18px; right: -16px; z-index: 10;
+  background: #fdf6e3; padding: 7px 13px 9px; border-radius: 2px;
+  box-shadow: 0 6px 14px rgba(90,74,42,0.18); transform: rotate(6deg);
+  border: 1px solid #e3d5ad; font-family: var(--font-hand); font-weight: 700; font-size: 15px; color: #8a5a3f;
+}
+.note-tag::before {
+  content: ''; position: absolute; top: -9px; left: 50%; transform: translateX(-50%) rotate(-8deg);
+  width: 42px; height: 16px; background-color: var(--sage);
+  background-image: repeating-linear-gradient(45deg, transparent, transparent 5px, rgba(255,255,255,0.5) 5px, rgba(255,255,255,0.5) 7px);
+  opacity: 0.85;
+}
+
+/* ---- Pills / badges ---- */
+
+.pill { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 500; padding: 4px 11px; border-radius: 30px; white-space: nowrap; }
+.pill svg { width: 12px; height: 12px; flex-shrink: 0; }
+.pill-seaglass { background: var(--seaglass-bg); color: var(--seaglass-deep); }
+.pill-sage { background: var(--sage-bg); color: var(--sage-deep); }
+.pill-dustyblue { background: var(--dustyblue-bg); color: var(--dustyblue-deep); }
+.pill-coral { background: var(--coral-bg); color: var(--coral-deep); }
+.pill-sand { background: var(--sand-bg); color: var(--sand-deep); }
+.pill-neutral { background: var(--paper-deep); color: var(--ink-soft); }
+.dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+.dot-seaglass { background: var(--seaglass); } .dot-sage { background: var(--sage); }
+.dot-dustyblue { background: var(--dustyblue); } .dot-coral { background: var(--coral); } .dot-sand { background: var(--sand); }
+
+/* ============================================================
+   Assessment rows ("updates card" language)
+   ============================================================ */
+
+.assessment-list { display: flex; flex-direction: column; gap: 11px; }
+.assessment-row {
+  display: flex; align-items: center; gap: 14px;
+  background: var(--card); border: 1px solid var(--card-border); border-radius: 4px;
+  padding: 15px 19px; box-shadow: 0 1px 2px rgba(94,74,42,0.05), 0 8px 18px rgba(94,74,42,0.06);
+  transition: transform 0.22s var(--ease-soft), box-shadow 0.22s var(--ease-soft);
+}
+.assessment-row:hover { transform: translateY(-2px); box-shadow: var(--linen-shadow-lift); }
+.assessment-row.is-complete { opacity: 0.5; }
+.assessment-row.is-complete .assessment-name { text-decoration: line-through; }
+
+.status-check {
+  width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid var(--card-border);
+  background: var(--paper); cursor: pointer; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s var(--ease-spring); position: relative;
+}
+.status-check:hover { border-color: var(--seaglass); transform: scale(1.08); }
+.status-check.checked { background: var(--seaglass); border-color: var(--seaglass-deep); color: white; animation: checkBounce 0.4s var(--ease-spring); }
+.status-check.status-studying { border-color: var(--sand); background: var(--sand-bg); }
+.status-check.status-ready { border-color: var(--dustyblue); background: var(--dustyblue-bg); }
+.status-check svg { width: 13px; height: 13px; opacity: 0; transition: opacity 0.15s; }
+.status-check.checked svg { opacity: 1; }
+@keyframes checkBounce { 0% { transform: scale(0.7); } 55% { transform: scale(1.25); } 100% { transform: scale(1); } }
+
+.sparkle-burst { position: absolute; pointer-events: none; width: 6px; height: 6px; z-index: 20; }
+.sparkle-burst span { position: absolute; width: 4px; height: 4px; background: var(--sand); border-radius: 50%; animation: sparkleFly 0.7s var(--ease-soft) forwards; }
+@keyframes sparkleFly { 0% { opacity: 1; transform: translate(0,0) scale(1); } 100% { opacity: 0; transform: translate(var(--sx), var(--sy)) scale(0.3); } }
+
+.type-swatch { width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.type-swatch svg { width: 16px; height: 16px; }
+
+.assessment-main { flex: 1; min-width: 0; }
+.assessment-name { font-size: 15px; font-weight: 500; color: var(--ink); margin-bottom: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.assessment-meta { font-size: 12.5px; color: var(--ink-faint); display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.assessment-date { font-size: 13px; color: var(--ink-soft); text-align: right; min-width: 84px; flex-shrink: 0; }
+.assessment-date .rel { font-size: 11px; color: var(--ink-faint); display: block; }
+.assessment-points { font-size: 13px; color: var(--ink-faint); min-width: 52px; text-align: right; flex-shrink: 0; }
+
+.flag-note { margin-top: 7px; font-size: 12px; color: var(--warn); background: var(--sand-bg); border-radius: 4px; padding: 7px 11px; display: flex; gap: 6px; align-items: flex-start; }
+.flag-note svg { width: 13px; height: 13px; flex-shrink: 0; margin-top: 2px; }
+
+/* ============================================================
+   Filters / toolbar / buttons / forms
+   ============================================================ */
+
+.toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 22px; }
+.search-box { position: relative; flex: 1; min-width: 200px; }
+.search-box input {
+  width: 100%; padding: 11px 14px 11px 38px; border-radius: 30px;
+  border: 1px solid var(--card-border); background: var(--card); font-size: 14px; color: var(--ink);
+  outline: none; transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.search-box input:focus { border-color: var(--seaglass); box-shadow: 0 0 0 4px var(--seaglass-bg); }
+.search-box svg { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: 15px; height: 15px; color: var(--ink-faint); }
+
+select.filter-select, .sort-select {
+  padding: 10px 30px 10px 15px; border-radius: 30px; border: 1px solid var(--card-border);
+  background: var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%239a9080' stroke-width='1.4' fill='none'/%3E%3C/svg%3E") no-repeat right 14px center;
+  font-size: 13.5px; color: var(--ink-soft); outline: none; appearance: none; cursor: pointer;
+}
+select.filter-select:focus, .sort-select:focus { border-color: var(--seaglass); }
+
+.btn { display: inline-flex; align-items: center; gap: 6px; padding: 10px 18px; border-radius: 30px; border: 1px solid var(--card-border); background: var(--card); color: var(--ink); font-size: 13.5px; font-weight: 500; cursor: pointer; transition: all 0.22s var(--ease-soft); }
+.btn:hover { box-shadow: var(--linen-shadow); transform: translateY(-1px); }
+.btn-primary { background: linear-gradient(135deg, var(--seaglass), var(--seaglass-deep)); color: white; border-color: var(--seaglass-deep); }
+.btn-quiet { background: transparent; border-color: transparent; color: var(--ink-faint); }
+.btn svg { width: 14px; height: 14px; }
+
+.empty-state { text-align: center; padding: 56px 20px; color: var(--ink-faint); }
+.empty-state svg { width: 38px; height: 38px; margin-bottom: 14px; opacity: 0.5; }
+.empty-state p { font-style: italic; font-size: 14.5px; }
+
+/* ============================================================
+   Hero banner (Home / Finals) — matches mockup exactly
+   ============================================================ */
+
+.hero {
+  position: relative; background: linear-gradient(135deg, var(--card) 0%, var(--paper-warm) 100%);
+  border: 1px solid var(--card-border); border-radius: 4px; padding: 44px 48px 50px;
+  margin-bottom: 8px; box-shadow: 0 10px 30px rgba(94,74,42,0.12);
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 24px;
+}
+.hero::before { content: ''; position: absolute; inset: 10px; border: 1.5px solid var(--frame-border); pointer-events: none; }
+.hero-bloom-left { position: absolute; left: -60px; top: -70px; width: 320px; z-index: 3; filter: drop-shadow(2px 6px 10px rgba(90,74,42,0.12)); pointer-events: none; }
+.hero-bloom-right { position: absolute; right: -80px; bottom: -90px; width: 360px; z-index: 0; opacity: 0.95; pointer-events: none; }
+.hero-text { position: relative; z-index: 2; }
+.hero-text.with-bloom { padding-left: 180px; }
+.hero-text h2 { font-size: 38px; font-weight: 700; margin-bottom: 8px; }
+.hero-text .script { font-family: var(--font-script); font-size: 32px; color: var(--coral-deep); margin: 0 5px; }
+.hero-text p.sub { font-size: 15px; font-style: italic; color: var(--ink-soft); margin-bottom: 12px; }
+.quote-line { font-family: var(--font-display); font-style: italic; font-size: 15.5px; color: var(--ink-soft); max-width: 440px; }
+.quote-line .attr { opacity: 0.6; font-family: var(--font-body); font-size: 12px; }
+
+.countdown-wrap { position: relative; z-index: 4; }
+.countdown-medallion {
+  background: var(--card); border: 2px solid var(--coral); border-radius: 50%;
+  width: 128px; height: 128px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  box-shadow: 0 8px 22px rgba(94,74,42,0.15); position: relative;
+}
+.countdown-medallion::before { content: ''; position: absolute; inset: -8px; border-radius: 50%; border: 1px dashed var(--coral); opacity: 0.5; }
+.countdown-medallion .num { font-family: var(--font-display); font-size: 36px; font-weight: 700; color: var(--coral-deep); line-height: 1; font-variant-numeric: tabular-nums; }
+.countdown-medallion .lbl { font-size: 9px; text-transform: uppercase; letter-spacing: 0.4px; color: var(--ink-faint); margin-top: 4px; text-align: center; width: 78px; }
+
+/* ============================================================
+   Postcard / porcelain motif (used as decorative flourishes)
+   ============================================================ */
+
+.postcard {
+  position: relative; width: 220px; background: #fbf3de; border: 1px solid var(--frame-border);
+  border-radius: 2px; padding: 14px 16px 12px; box-shadow: 0 10px 24px rgba(90,74,42,0.16);
+  transform: rotate(-2deg);
+}
+.postcard::before { content: ''; position: absolute; inset: 5px; border: 1px dashed var(--thread); outline: 1px dashed var(--thread); outline-offset: 3px; opacity: 0.55; pointer-events: none; }
+.postcard .stamp { position: absolute; top: 10px; right: 10px; width: 32px; height: 40px; background: #eee0bd; border: 1px dashed var(--sand-deep); display: flex; align-items: center; justify-content: center; }
+.postcard .cap { font-family: var(--font-display); font-style: italic; font-size: 12px; color: #6b5a33; margin-top: 28px; text-align: center; }
+.postcard .cap-sub { font-size: 8.5px; text-transform: uppercase; letter-spacing: 1.2px; color: #a3925f; text-align: center; margin-top: 2px; }
+
+/* ============================================================
+   Course banner (course pages)
+   ============================================================ */
+
+.course-banner { position: relative; border-radius: 4px; padding: 36px 40px 40px; margin-bottom: 26px; border: 1px solid var(--card-border); box-shadow: 0 10px 28px rgba(94,74,42,0.10); overflow: visible; }
+.course-banner::before { content: ''; position: absolute; inset: 8px; border: 1.5px solid rgba(255,255,255,0.5); pointer-events: none; }
+.course-banner .cb-deco { position: absolute; right: -10px; top: -14px; width: 190px; opacity: 0.9; pointer-events: none; z-index: 1; }
+.course-banner .cb-text { position: relative; z-index: 2; }
+.course-banner h2 { font-size: 30px; margin: 8px 0 2px; }
+
+.course-header { display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px; margin-bottom: 24px; }
+@media (max-width: 900px) { .course-header { grid-template-columns: 1fr; } }
+
+.course-info-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px dashed var(--card-border); font-size: 13.5px; }
+.course-info-row:last-child { border-bottom: none; }
+.course-info-row .label { color: var(--ink-faint); }
+.course-info-row .value { color: var(--ink); text-align: right; }
+
+.course-quote { font-family: var(--font-display); font-style: italic; font-size: 17px; color: var(--ink-soft); border-left: 2px solid var(--card-border); padding-left: 16px; margin: 0; }
+
+details.toggle-block { background: var(--card); border: 1px solid var(--card-border); border-radius: 4px; padding: 15px 19px; box-shadow: 0 1px 2px rgba(94,74,42,0.05); }
+details.toggle-block summary { cursor: pointer; font-weight: 500; font-size: 14px; color: var(--ink); list-style: none; display: flex; align-items: center; justify-content: space-between; }
+details.toggle-block summary::-webkit-details-marker { display: none; }
+details.toggle-block summary::after { content: '+'; font-size: 19px; color: var(--ink-faint); }
+details.toggle-block[open] summary::after { content: '\2212'; }
+details.toggle-block ul { margin: 13px 0 0 0; padding-left: 18px; color: var(--ink-soft); font-size: 13.5px; line-height: 1.8; }
+
+.progress-ring-wrap { display: flex; align-items: center; gap: 20px; }
+.progress-ring { flex-shrink: 0; transform: rotate(-90deg); }
+.progress-ring circle { transition: stroke-dashoffset 1s var(--ease-soft); }
+.progress-ring-label .sub { font-size: 12.5px; color: var(--ink-faint); }
+
+.plant-stage { width: 42px; height: 42px; color: var(--seaglass-deep); flex-shrink: 0; }
+
+.hero-greeting-name { border-bottom: 1px dashed var(--card-border); cursor: text; padding-bottom: 1px; outline: none; }
+.hero-greeting-name:focus { border-bottom-color: var(--coral); }
+
+.collision-banner {
+  background: linear-gradient(120deg, var(--sand-bg), var(--coral-bg));
+  border: 1px solid var(--sand); border-radius: 4px; padding: 15px 19px;
+  display: flex; align-items: flex-start; gap: 10px; margin-bottom: 20px; font-size: 13.5px; color: var(--sand-deep);
+}
+.collision-banner svg { width: 16px; height: 16px; flex-shrink: 0; margin-top: 1px; }
+
+.quote-card {
+  background: linear-gradient(135deg, var(--sand-bg), var(--card) 70%);
+  border: 1px solid var(--card-border); border-radius: 4px;
+  padding: 24px 26px; box-shadow: var(--linen-shadow); position: relative; overflow: hidden;
+}
+.quote-card::before { content: '\201C'; position: absolute; top: -10px; left: 12px; font-family: var(--font-display); font-size: 84px; color: var(--sand); opacity: 0.35; line-height: 1; }
+.quote-card blockquote { font-family: var(--font-display); font-size: 18px; font-style: italic; color: var(--ink); margin: 6px 0 0 0; position: relative; z-index: 1; }
+.quote-card cite { font-size: 12px; color: var(--ink-faint); font-style: normal; display: block; margin-top: 10px; }
+
+/* ============================================================
+   Course cards (grid row on Home)
+   ============================================================ */
+
+.ccard { background: var(--card); border: 1px solid var(--card-border); border-radius: 4px; padding: 22px 22px 24px; position: relative; overflow: visible; box-shadow: 0 1px 2px rgba(94,74,42,0.05), 0 10px 24px rgba(94,74,42,0.08); cursor: pointer; transition: transform 0.25s var(--ease-soft), box-shadow 0.25s var(--ease-soft); }
+.ccard:hover { transform: translateY(-4px); box-shadow: var(--linen-shadow-lift); }
+.ccard .pressed-bloom { position: absolute; top: -22px; left: 20px; width: 52px; z-index: 4; filter: drop-shadow(1px 3px 4px rgba(90,74,42,0.18)); pointer-events: none; }
+.ccard h3 { font-size: 19px; margin: 12px 0 5px; }
+.ccard p { font-size: 12px; color: var(--ink-faint); margin: 0; }
+.grade-letter { float: right; font-family: var(--font-display); font-size: 22px; font-weight: 700; }
+
+/* ============================================================
+   Grade entry table
+   ============================================================ */
+
+.grade-table { width: 100%; border-collapse: collapse; }
+.grade-table th { text-align: left; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--ink-faint); padding: 9px 10px; border-bottom: 1.5px double var(--card-border); }
+.grade-table td { padding: 10px; border-bottom: 1px dashed var(--card-border-soft); font-size: 13.5px; }
+.grade-table tr:hover td { background: rgba(143,174,156,0.05); }
+.grade-table input.score-input { width: 68px; padding: 6px 8px; border-radius: 9px; border: 1px solid var(--card-border); background: var(--paper); font-size: 13px; text-align: center; }
+.grade-table input.score-input:focus { outline: none; border-color: var(--seaglass); box-shadow: 0 0 0 3px var(--seaglass-bg); }
+
+/* ============================================================
+   Calendar view
+   ============================================================ */
+
+.calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 9px; }
+.calendar-weekday { font-size: 11px; text-transform: uppercase; letter-spacing: 0.6px; color: var(--ink-faint); text-align: center; padding-bottom: 4px; font-weight: 500; }
+.calendar-cell { background: var(--card); border: 1px solid var(--card-border); border-radius: 4px; min-height: 96px; padding: 7px 8px; font-size: 11.5px; position: relative; transition: transform 0.2s var(--ease-soft), box-shadow 0.2s var(--ease-soft); }
+.calendar-cell:hover:not(.other-month) { transform: translateY(-2px); box-shadow: var(--linen-shadow); }
+.calendar-cell.other-month { opacity: 0.32; }
+.calendar-cell.is-today { border-color: var(--seaglass); box-shadow: 0 0 0 3px var(--seaglass-bg); background: linear-gradient(155deg, var(--seaglass-bg), var(--card) 60%); }
+.calendar-cell .daynum { font-weight: 500; color: var(--ink-soft); margin-bottom: 4px; }
+.calendar-cell.is-today .daynum { color: var(--seaglass-deep); font-weight: 700; }
+.calendar-cell.has-collision { background: linear-gradient(155deg, var(--coral-bg), var(--card) 65%); border-color: var(--coral); }
+.calendar-chip { font-size: 10px; padding: 2px 6px; border-radius: 6px; margin-bottom: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
+.calendar-chip:hover { transform: scale(1.04); }
+.calendar-month-nav { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; }
+.calendar-month-nav button { background: var(--card); border: 1px solid var(--card-border); border-radius: 50%; width: 34px; height: 34px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.calendar-month-nav button svg { width: 15px; height: 15px; flex-shrink: 0; }
+.calendar-month-nav button:hover { box-shadow: var(--linen-shadow); }
+.calendar-month-nav h3 { margin: 0; font-size: 21px; min-width: 195px; }
+@media (max-width: 800px) { .calendar-grid { gap: 4px; } .calendar-cell { min-height: 64px; padding: 4px; font-size: 10px; } }
+
+/* ============================================================
+   Notes page
+   ============================================================ */
+
+textarea.notes-area { width: 100%; min-height: 320px; border-radius: 4px; border: 1px solid var(--card-border); background: var(--card); padding: 19px 21px; font-size: 14.5px; line-height: 1.75; color: var(--ink); resize: vertical; font-family: var(--font-body); outline: none; box-shadow: var(--linen-shadow); }
+textarea.notes-area:focus { border-color: var(--seaglass); }
+.save-indicator { font-size: 12px; color: var(--ink-faint); margin-top: 8px; font-style: italic; opacity: 0; transition: opacity 0.3s; }
+.save-indicator.show { opacity: 1; }
+
+/* ============================================================
+   Lab prep / equipment
+   ============================================================ */
+
+.equip-tag { display: inline-flex; align-items: center; gap: 5px; background: var(--paper-deep); border-radius: 20px; padding: 5px 12px; font-size: 12px; color: var(--ink-soft); margin: 3px 5px 3px 0; }
+.warning-callout { background: var(--coral-bg); border-radius: 4px; padding: 15px 19px; display: flex; gap: 10px; align-items: flex-start; font-size: 13.5px; color: var(--coral-deep); margin-top: 13px; }
+.warning-callout svg { width: 16px; height: 16px; flex-shrink: 0; margin-top: 1px; }
+
+/* ============================================================
+   Finals hub
+   ============================================================ */
+
+.finals-hero { position: relative; background: linear-gradient(135deg, var(--card), var(--paper-warm)); border: 1px solid var(--card-border); border-radius: 4px; padding: 40px; text-align: center; margin-bottom: 26px; box-shadow: 0 10px 30px rgba(94,74,42,0.12); overflow: visible; }
+.finals-hero::before { content: ''; position: absolute; inset: 10px; border: 1.5px solid var(--frame-border); pointer-events: none; }
+.finals-hero .big-num { font-family: var(--font-display); font-size: 84px; font-weight: 700; line-height: 1; color: var(--coral-deep); font-variant-numeric: tabular-nums; }
+.finals-hero .big-label { font-size: 13px; text-transform: uppercase; letter-spacing: 1.4px; color: var(--ink-faint); margin-top: 6px; }
+.finals-hero .finals-msg { margin-top: 16px; font-family: var(--font-display); font-style: italic; font-size: 18px; color: var(--ink-soft); }
+.finals-progress-track { width: 100%; max-width: 420px; height: 8px; margin: 20px auto 0; background: var(--paper-deep); border-radius: 10px; overflow: hidden; }
+.finals-progress-fill { height: 100%; border-radius: 10px; background: linear-gradient(90deg, var(--seaglass), var(--dustyblue)); transition: width 1.2s var(--ease-soft); }
+
+.finals-timeline { display: flex; flex-direction: column; gap: 0; }
+.finals-day { display: flex; gap: 20px; padding: 18px 0; border-bottom: 1px dashed var(--card-border); }
+.finals-day:last-child { border-bottom: none; }
+.finals-day-date { min-width: 90px; text-align: center; }
+.finals-day-date .dow { font-size: 11px; color: var(--ink-faint); text-transform: uppercase; }
+.finals-day-date .dom { font-family: var(--font-display); font-size: 28px; font-weight: 600; }
+.finals-day-items { flex: 1; display: flex; flex-direction: column; gap: 9px; }
+
+/* ============================================================
+   Study timer
+   ============================================================ */
+
+.timer-widget { background: var(--card); border: 1px solid var(--card-border); border-radius: 4px; padding: 22px 24px; text-align: center; box-shadow: var(--linen-shadow); }
+.timer-display { font-family: var(--font-display); font-size: 44px; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; margin: 8px 0 14px; }
+.timer-controls { display: flex; gap: 8px; justify-content: center; }
+
+/* ============================================================
+   Responsive — mobile / iPad
+   ============================================================ */
+
+@media (max-width: 1024px) { .layout { grid-template-columns: 230px 1fr; } .main { padding: 32px 30px 60px; } }
+
+@media (max-width: 880px) {
+  .layout { grid-template-columns: 1fr; }
+  .sidebar { position: fixed; left: 0; top: 0; bottom: 0; z-index: 40; width: 270px; height: 100vh; transform: translateX(-100%); transition: transform 0.3s var(--ease-soft); box-shadow: 10px 0 34px rgba(0,0,0,0.16); }
+  .sidebar.open { transform: translateX(0); }
+  .sidebar-scrim { display: none; position: fixed; inset: 0; background: rgba(40,32,20,0.32); z-index: 30; }
+  .sidebar-scrim.show { display: block; }
+  .main { padding: 20px 18px 60px; }
+  .mobile-topbar { display: flex; align-items: center; gap: 12px; padding: 4px 0 18px; }
+  .mobile-topbar button { background: var(--card); border: 1px solid var(--card-border); border-radius: 11px; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; }
+  .course-header { grid-template-columns: 1fr; }
+  .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  .page-header { flex-direction: column; align-items: flex-start; }
+  .hero { padding: 28px; flex-direction: column; }
+  .hero-text.with-bloom { padding-left: 0; margin-top: 40px; }
+  .hero-bloom-left { width: 220px; left: -30px; top: -40px; }
+  .finals-hero .big-num { font-size: 58px; }
+  .corner-flourish { width: 70px; height: 70px; }
+  .frame { border-width: 6px; }
+}
+
+@media (min-width: 881px) { .mobile-topbar { display: none; } .sidebar-scrim { display: none; } }
+
+@media (min-width: 768px) and (max-width: 1180px) { .grid-4 { grid-template-columns: repeat(2, 1fr); } .course-header { grid-template-columns: 1fr; } }
+
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, .nav-item:focus-visible, .status-check:focus-visible {
+  outline: 2px solid var(--seaglass-deep); outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) { * { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; } }
+
+</style>
+</head>
+<body>
+
+<div id="leafField"></div>
+
+<div class="frame-outer">
+<div class="frame">
+
+  <svg class="corner-flourish corner-tl" viewBox="0 0 130 130" fill="none">
+    <path d="M4 4c30 0 55 8 70 24 12 13 18 28 18 46" stroke="#b8956a" stroke-width="1.4" opacity="0.6"/>
+    <g stroke="#6f7852" stroke-width="1.3" fill="none" opacity="0.8">
+      <path d="M10 10c14 2 24 8 30 18"/>
+      <ellipse cx="16" cy="14" rx="7" ry="4" transform="rotate(-30 16 14)" fill="#a7af86" opacity="0.35"/>
+      <ellipse cx="30" cy="24" rx="6" ry="3.4" transform="rotate(10 30 24)" fill="#86ab97" opacity="0.35"/>
+    </g>
+    <circle cx="14" cy="14" r="4" fill="#dd977f" opacity="0.5"/>
+  </svg>
+  <svg class="corner-flourish corner-tr" viewBox="0 0 130 130" fill="none">
+    <path d="M4 4c30 0 55 8 70 24 12 13 18 28 18 46" stroke="#b8956a" stroke-width="1.4" opacity="0.6"/>
+    <g stroke="#6f7852" stroke-width="1.3" fill="none" opacity="0.8">
+      <path d="M10 10c14 2 24 8 30 18"/>
+      <ellipse cx="16" cy="14" rx="7" ry="4" transform="rotate(-30 16 14)" fill="#a7af86" opacity="0.35"/>
+      <ellipse cx="30" cy="24" rx="6" ry="3.4" transform="rotate(10 30 24)" fill="#86ab97" opacity="0.35"/>
+    </g>
+    <circle cx="14" cy="14" r="4" fill="#dd977f" opacity="0.5"/>
+  </svg>
+  <svg class="corner-flourish corner-bl" viewBox="0 0 130 130" fill="none">
+    <path d="M4 4c30 0 55 8 70 24 12 13 18 28 18 46" stroke="#b8956a" stroke-width="1.4" opacity="0.6"/>
+    <g stroke="#4f7286" stroke-width="1.3" fill="none" opacity="0.8">
+      <path d="M10 10c14 2 24 8 30 18"/>
+      <ellipse cx="16" cy="14" rx="7" ry="4" transform="rotate(-30 16 14)" fill="#8ba7b9" opacity="0.35"/>
+    </g>
+    <circle cx="14" cy="14" r="4" fill="#d6b981" opacity="0.5"/>
+  </svg>
+  <svg class="corner-flourish corner-br" viewBox="0 0 130 130" fill="none">
+    <path d="M4 4c30 0 55 8 70 24 12 13 18 28 18 46" stroke="#b8956a" stroke-width="1.4" opacity="0.6"/>
+    <g stroke="#4f7286" stroke-width="1.3" fill="none" opacity="0.8">
+      <path d="M10 10c14 2 24 8 30 18"/>
+      <ellipse cx="16" cy="14" rx="7" ry="4" transform="rotate(-30 16 14)" fill="#8ba7b9" opacity="0.35"/>
+    </g>
+    <circle cx="14" cy="14" r="4" fill="#d6b981" opacity="0.5"/>
+  </svg>
+
+  <div class="layout">
+
+    <div class="sidebar-scrim" id="sidebarScrim"></div>
+
+    <aside class="sidebar" id="sidebar">
+      <div class="linen-overlay"></div>
+      <svg class="side-fern-bg" viewBox="0 0 200 320" fill="none">
+        <path d="M60 320V60" stroke="#557a63" stroke-width="2"/>
+        <g stroke="#557a63" stroke-width="1.6" fill="#86ab97" fill-opacity="0.3">
+          <path d="M60 80c20-10 38-8 48 6-20 4-36 2-48-6Z"/>
+          <path d="M60 100c-20-10-38-8-48 6 20 4 36 2 48-6Z"/>
+          <path d="M60 120c20-10 38-8 48 6-20 4-36 2-48-6Z"/>
+          <path d="M60 140c-20-10-38-8-48 6 20 4 36 2 48-6Z"/>
+          <path d="M60 160c20-10 38-8 48 6-20 4-36 2-48-6Z"/>
+          <path d="M60 180c-20-10-38-8-48 6 20 4 36 2 48-6Z"/>
+          <path d="M60 200c18-9 33-7 42 5-18 4-31 2-42-5Z"/>
+          <path d="M60 220c-18-9-33-7-42 5 18 4 31 2 42-5Z"/>
+        </g>
+      </svg>
+
+      <div class="side-content">
+        <div class="brand">
+          <div class="brand-mark">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 15c2-2 4-2 6 0s4 2 6 0 4-2 6 0M2 10c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></svg>
+          </div>
+          <div class="brand-text">
+            <h1>Palmer Companion</h1>
+            <span>Summer 2026</span>
+          </div>
+        </div>
+
+        <div class="washi washi-coral" style="width:46px; height:18px; left:160px; top:80px; transform:rotate(8deg);"></div>
+        <svg class="pressed-fern" style="width:38px; left:166px; top:62px; transform:rotate(-12deg); color:#557a63;" viewBox="0 0 60 100" fill="none" stroke="currentColor" stroke-width="1.3">
+          <path d="M30 98V15"/>
+          <path d="M30 22c8-3 15-1 19 5-8 1-15 0-19-5ZM30 32c-8-3-15-1-19 5 8 1 15 0 19-5ZM30 42c8-3 15-1 19 5-8 1-15 0-19-5ZM30 52c-8-3-15-1-19 5 8 1 15 0 19-5ZM30 62c7-3 13-1 16 4-7 1-13 0-16-4Z"/>
+        </svg>
+        <svg class="sidebar-bird" style="width:16px; left:176px; top:56px; transform:rotate(4deg);" viewBox="0 0 40 30" fill="none" stroke="#8a5a3f" stroke-width="1.3">
+          <path d="M4 20c4-6 10-9 16-8 3-5 9-8 15-6-3 2-5 5-5 8 3 1 5 3 6 6-4-1-7-1-10 1-5 3-11 3-16 0-3 1-6 0-6-1Z"/>
+          <path d="M20 12l3-4"/>
+        </svg>
+
+        <nav id="sidebarNav" style="margin-top:32px;"></nav>
+        <div class="sidebar-tools" id="sidebarTools"></div>
+
+        <div style="margin-top:26px; padding: 0 4px;" id="sidebarHandwritten"></div>
+        <div class="recipe-tag" id="sidebarRecipe">
+          <h4>Study Recipe</h4>
+          <p>25 min focus<br/>5 min rest<br/>repeat, gently</p>
+        </div>
+
+        <div class="sidebar-footer">
+          Handcrafted for one term at a time.<br/>Your data stays in this browser.
+        </div>
+      </div>
+    </aside>
+
+    <main class="main" id="mainWrap">
+      <div class="mobile-topbar">
+        <button id="mobileMenuBtn" aria-label="Open menu">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+        <strong style="font-family: var(--font-display); font-size: 18px;">Palmer Companion</strong>
+      </div>
+      <div id="mainContent"></div>
+    </main>
+
+  </div>
+</div>
+</div>
+
+<script>
+const APP_DATA = {
+  "courses": [
+    {
+      "id": "biochem",
+      "name": "Biochemistry 2",
+      "short": "Biochem 2",
+      "code": "PHCH 5206",
+      "instructor": "Dr. Kathy Shaw",
+      "email": "Kathy.shaw@palmer.edu",
+      "officeHours": "Wed & Fri 9:30-12:20",
+      "meetingTimes": "M-F 8:30-9:20 (async Mon, live online Tue/Thu, in-class Wed/Fri)",
+      "room": "Room 2271",
+      "totalPoints": 1400,
+      "gradingScaleText": "A 1260-1400 / B 1120-1259 / C 980-1119 / F <980",
+      "format": "Blended",
+      "color": "seaglass",
+      "icon": "leaf",
+      "failLabel": "F",
+      "materials": [
+        "Optional: Medical Biochemistry \u2014 Baynes & Dominiczak",
+        "Optional: Lippincott's Illustrated Reviews: Biochemistry \u2014 Harvey & Champe",
+        "Optional: Board Review Series: Biochemistry & Molecular Biology \u2014 Swanson et al.",
+        "Optional: Lehninger Principles of Biochemistry \u2014 Nelson & Cox",
+        "No required text \u2014 internet access required"
+      ],
+      "flagged": false,
+      "totalsNote": "Syllabus discrepancy: stated component totals (Tests 840 + Final 420 + Project 50 + Quizzes 100) sum to 1,410 points, but the syllabus header lists course TOTAL as 1,400 points. This 10-point gap exists in the source document itself. Grade % below is calculated from whatever you've actually logged, so it isn't affected \u2014 but confirm the true total with Dr. Shaw if you want an exact points-based grade."
+    },
+    {
+      "id": "grossanat",
+      "name": "Gross Anatomy 2",
+      "short": "Gross Anat 2",
+      "code": "ANAT 5205",
+      "instructor": "Dr. Paige Lynch",
+      "email": "Paige.Lynch@Palmer.edu",
+      "officeHours": "M/T/Th 9:30-10:20 & 12:30-1:20, F 9:30-11:20",
+      "meetingTimes": "M,T,Th,F 2:30-3:20",
+      "room": "Room 2271",
+      "totalPoints": 450,
+      "gradingScaleText": "A 405-450 / B 360-404 / C 315-359 / F <315",
+      "format": "Lecture + Cadaver Lab",
+      "color": "coral",
+      "icon": "branch",
+      "failLabel": "F",
+      "materials": [
+        "Required: Moore's Clinically Oriented Anatomy, 9th ed. \u2014 Wolters Kluwer/Lippincott",
+        "Required: Atlas of Human Anatomy, 7th ed.+ \u2014 Frank H. Netter",
+        "Optional: Gray's Anatomy: The Anatomical Basis of Clinical Practice, 42nd ed. \u2014 Standring"
+      ],
+      "flagged": false,
+      "totalsNote": null
+    },
+    {
+      "id": "pathology",
+      "name": "General Pathology",
+      "short": "Pathology",
+      "code": "PATH 5201",
+      "instructor": "Dr. Kemmy Taylor",
+      "email": "kemmy.taylor@palmer.edu",
+      "officeHours": "M 10:30-12:30, Th 10:30-12:30, F 10:00-12:00",
+      "meetingTimes": "M,T,Th,F 3:30-4:20 PM",
+      "room": "Room 4141",
+      "totalPoints": 400,
+      "gradingScaleText": "A 360-400 / B 320-359.9 / C 280-319.9 / F <280",
+      "format": "Lecture + Async",
+      "color": "dustyblue",
+      "icon": "feather",
+      "failLabel": "F",
+      "materials": [
+        "No required text \u2014 a web-enabled device is required for in-class assessments",
+        "Optional: Robbins and Kumar: Basic Pathology, 11th ed. (2024)",
+        "Optional: Pathology Review, 5th ed. \u2014 J.R. La Rose (2023)",
+        "Optional: Clinically Oriented Anatomy, 9th ed. \u2014 Dalley & Agur (2022)"
+      ],
+      "flagged": false,
+      "totalsNote": null
+    },
+    {
+      "id": "chirotheory",
+      "name": "Chiropractic Theory",
+      "short": "Chiro Theory",
+      "code": "PHIL 5223",
+      "instructor": "Dr. Steven Cuono",
+      "email": "Steven.cuono@palmer.edu",
+      "officeHours": "M 12:30-2:20, T 9:30-11:20, F 2:30-4:20",
+      "meetingTimes": "Wed 9:30-11:20",
+      "room": "Room 2271",
+      "totalPoints": 300,
+      "gradingScaleText": "A 90%+ / B 80%+ / C 70%+ / F <70%",
+      "format": "Lecture only",
+      "color": "sand",
+      "icon": "compass",
+      "failLabel": "F",
+      "materials": [
+        "Required: Course Notes",
+        "Optional: Foundations of Chiropractic: Subluxation, 2nd ed. \u2014 Gatterman",
+        "Optional: Fundamentals of Chiropractic \u2014 Redwood & Cleveland",
+        "Optional: The Chiropractic Theories, 4th ed. \u2014 Leach",
+        "Optional: The Neurobiologic Mechanisms in Manipulative Therapy \u2014 Korr"
+      ],
+      "flagged": false,
+      "totalsNote": null
+    },
+    {
+      "id": "spinalanat",
+      "name": "Spinal Anatomy",
+      "short": "Spinal Anat",
+      "code": "ANAT 5214",
+      "instructor": "Dr. A. Rabatsky",
+      "email": "ali.rabatsky@palmer.edu",
+      "officeHours": "M/T 12:30-1:20, Th 3:30-4:20, F 12:30-1:20 & 2:30-4:20",
+      "meetingTimes": "Lecture M,T,Th,F 1:30-2:20; Lab varies by section",
+      "room": "Lecture Rm 2271; Lab Rm 4121 (dry) & 4115 (wet)",
+      "totalPoints": 440,
+      "gradingScaleText": "A 396-440 / B 352-395 / C 308-351 / R (fail) <=307",
+      "format": "Lecture + Dry/Wet Lab",
+      "color": "sage",
+      "icon": "shell",
+      "failLabel": "R",
+      "materials": [
+        "Required: Spinal Anatomy Notes (2025) \u2014 Dr. Rabatsky (Brightspace)",
+        "Required: Clinically Oriented Anatomy, 8th ed.+ \u2014 Moore & Dalley",
+        "Optional: Atlas of Human Anatomy, 4th ed.+ \u2014 Netter",
+        "Optional: Thieme Atlas of Anatomy: Head, Neck & Neuroanatomy",
+        "Optional: Structures of the Head and Neck \u2014 Weaker",
+        "Equipment: lab coat, pants, closed-toe shoes, exam gloves, probe required for lab",
+        "Recommended: notebook computer + Complete Anatomy app"
+      ],
+      "flagged": false,
+      "totalsNote": null
+    },
+    {
+      "id": "palpation",
+      "name": "Palpation",
+      "short": "Palpation",
+      "code": "TECH 5203",
+      "instructor": "Dr. Beth Carleo",
+      "email": "beth.carleo@palmer.edu",
+      "officeHours": "T 11:30-2:20, W 9:30-11:30, Th 9:30-10:20",
+      "meetingTimes": "See lab schedule (section-specific \u2014 FLAG: not listed in syllabus, confirm your section time)",
+      "room": "See lab schedule",
+      "totalPoints": 100,
+      "gradingScaleText": "A 90%+ / B 80%+ / C 70%+ / F <70%",
+      "format": "Lab / OSCE only",
+      "color": "coral",
+      "icon": "wave",
+      "failLabel": "F",
+      "materials": [
+        "Required: Skin marking pencil",
+        "Required: Patient gown",
+        "Required: Towel (optional, placed between skin and adjusting equipment)",
+        "Optional: Chiropractic Technique: Principles and Procedures, 3rd ed. \u2014 Bergman & Peterson",
+        "Optional: Clinically Oriented Anatomy, 8th ed. \u2014 Moore, Dalley & Agur"
+      ],
+      "flagged": true,
+      "totalsNote": null
+    },
+    {
+      "id": "physio",
+      "name": "Physiology II",
+      "short": "Physio II",
+      "code": "PHCH 5244",
+      "instructor": "Dr. Abigail Gonsalves",
+      "email": "Abigail.gonsalves@palmer.edu",
+      "officeHours": "T 10:30-11:20, W 11:30-12:20, Th-F 10:30-12:20",
+      "meetingTimes": "M-F 7:30-8:20 AM",
+      "room": "Room 2271",
+      "totalPoints": 500,
+      "gradingScaleText": "A 450-500 / B 400-449.99 / C 350-399.99 / F <350",
+      "format": "Lecture + Weekly Blended",
+      "color": "dustyblue",
+      "icon": "sun",
+      "failLabel": "F",
+      "materials": [
+        "Required: Guyton & Hall Textbook of Medical Physiology, 14th or 15th ed. \u2014 Hall"
+      ],
+      "flagged": false,
+      "totalsNote": null
+    }
+  ],
+  "assessments": [
+    {
+      "id": "a001",
+      "name": "Physio II Quiz 1",
+      "courseId": "physio",
+      "type": "Quiz",
+      "date": "2026-07-17",
+      "points": null,
+      "room": "Brightspace",
+      "notes": "",
+      "flagged": false
+    },
+    {
+      "id": "a002",
+      "name": "Physio II Blended Lecture 1",
+      "courseId": "physio",
+      "type": "Async Module",
+      "date": "2026-07-20",
+      "points": null,
+      "room": "Online",
+      "notes": "Monday async.",
+      "flagged": false
+    },
+    {
+      "id": "a003",
+      "name": "Biochem Exam 1 (Glycolysis)",
+      "courseId": "biochem",
+      "type": "Exam",
+      "date": "2026-07-22",
+      "points": 120,
+      "room": "Examplify",
+      "notes": "Week 2, Wed. 20 questions x 6pts.",
+      "flagged": false
+    },
+    {
+      "id": "a004",
+      "name": "Spinal Anatomy Online Quiz 1",
+      "courseId": "spinalanat",
+      "type": "Quiz",
+      "date": "2026-07-24",
+      "points": 2,
+      "room": "Brightspace",
+      "notes": "Due Friday 11:59pm.",
+      "flagged": false
+    },
+    {
+      "id": "a005",
+      "name": "Physio II Quiz 2",
+      "courseId": "physio",
+      "type": "Quiz",
+      "date": "2026-07-24",
+      "points": null,
+      "room": "Brightspace",
+      "notes": "",
+      "flagged": false
+    },
+    {
+      "id": "a006",
+      "name": "Physio II Blended Lecture 2",
+      "courseId": "physio",
+      "type": "Async Module",
+      "date": "2026-07-27",
+      "points": null,
+      "room": "Online",
+      "notes": "",
+      "flagged": false
+    },
+    {
+      "id": "a007",
+      "name": "Gross Anatomy Exam 1",
+      "courseId": "grossanat",
+      "type": "Exam",
+      "date": "2026-07-31",
+      "points": 50,
+      "room": "Room 2271",
+      "notes": "Same day as Physiology II Quiz 3 due.",
+      "flagged": false
+    },
+    {
+      "id": "a008",
+      "name": "Spinal Anatomy Online Quiz 2",
+      "courseId": "spinalanat",
+      "type": "Quiz",
+      "date": "2026-07-31",
+      "points": 2,
+      "room": "Brightspace",
+      "notes": "Same day as Gross Anatomy Exam 1.",
+      "flagged": false
+    },
+    {
+      "id": "a009",
+      "name": "Physio II Quiz 3",
+      "courseId": "physio",
+      "type": "Quiz",
+      "date": "2026-07-31",
+      "points": null,
+      "room": "Brightspace",
+      "notes": "Same day as Gross Anatomy Exam 1.",
+      "flagged": false
+    },
+    {
+      "id": "a010",
+      "name": "Pathology Quiz 1 (Fundamentals & Inflammation)",
+      "courseId": "pathology",
+      "type": "Quiz",
+      "date": "2026-08-02",
+      "points": 10,
+      "room": "Brightspace",
+      "notes": "Due Sunday.",
+      "flagged": false
+    },
+    {
+      "id": "a011",
+      "name": "Pathology Exam 1 (Module I)",
+      "courseId": "pathology",
+      "type": "Exam",
+      "date": "2026-08-03",
+      "points": 50,
+      "room": "Room 4141",
+      "notes": "",
+      "flagged": false
+    },
+    {
+      "id": "a012",
+      "name": "Physio II Blended Lecture 3",
+      "courseId": "physio",
+      "type": "Async Module",
+      "date": "2026-08-03",
+      "points": null,
+      "room": "Online",
+      "notes": "",
+      "flagged": false
+    },
+    {
+      "id": "a013",
+      "name": "Physio II Exam 1",
+      "courseId": "physio",
+      "type": "Exam",
+      "date": "2026-08-04",
+      "points": 58,
+      "room": "Room 2271",
+      "notes": "Week 4. FLAG: Individual point value is an even split of the 290 total across 5 exams (approx, not stated per-exam in syllabus) \u2014 confirm actual weighting with Dr. Gonsalves.",
+      "flagged": true
+    },
+    {
+      "id": "a014",
+      "name": "Spinal Anatomy Online Quiz 3",
+      "courseId": "spinalanat",
+      "type": "Quiz",
+      "date": "2026-08-07",
+      "points": 2,
+      "room": "Brightspace",
+      "notes": "",
+      "flagged": false
+    },
+    {
+      "id": "a015",
+      "name": "Palpation OSCE - Pelvis",
+      "courseId": "palpation",
+      "type": "OSCE",
+      "date": "2026-08-10",
+      "points": 20,
+      "room": "See lab schedule",
+      "notes": "Week 5, during assigned lab time.",
+      "flagged": false
+    },
+    {
+      "id": "a016",
+      "name": "Physio II Blended Lecture 4",
+      "courseId": "physio",
+      "type": "Async Module",
+      "date": "2026-08-10",
+      "points": null,
+      "room": "Online",
+      "notes": "",
+      "flagged": false
+    },
+    {
+      "id": "a017",
+      "name": "Chiro Theory Exam 1",
+      "courseId": "chirotheory",
+      "type": "Exam",
+      "date": "2026-08-12",
+      "points": 100,
+      "room": "Room 2271",
+      "notes": "Week 5, Wed.",
+      "flagged": false
+    },
+    {
+      "id": "a018",
+      "name": "Spinal Anatomy Exam 1",
+      "courseId": "spinalanat",
+      "type": "Exam",
+      "date": "2026-08-13",
+      "points": 70,
+      "room": "Room 2271, 1:30 PM",
+      "notes": "",
+      "flagged": false
+    },
+    {
+      "id": "a019",
+      "name": "Physio II Quiz 4",
+      "courseId": "physio",
+      "type": "Quiz",
+      "date": "2026-08-14",
+      "points": null,
+      "room": "Brightspace",
+      "notes": "",
+      "flagged": false
+    },
+    {
+      "id": "a020",
+      "name": "Physio II Blended Lecture 5",
+      "courseId": "physio",
+      "type": "Async Module",
+      "date": "2026-08-17",
+      "points": null,
+      "room": "Online",
+      "notes": "",
+      "flagged": false
+    },
+    {
+      "id": "a021",
+      "name": "Biochem Exam 2 (Gluconeogenesis)",
+      "courseId": "biochem",
+      "type": "Exam",
+      "date": "2026-08-19",
+      "points": 240,
+      "room": "Examplify",
+      "notes": "Week 6, Wed. 40 questions x 6pts.",
+      "flagged": false
+    },
+    {
+      "id": "a022",
+      "name": "Spinal Anatomy Online Quiz 4",
+      "courseId": "spinalanat",
+      "type": "Quiz",
+      "date": "2026-08-21",
+      "points": 2,
+      "room": "Brightspace",
+      "notes": "",
+      "flagged": false
+    },
+    {
+      "id": "a023",
+      "name": "Physio II Quiz 5",
+      "courseId": "physio",
+      "type": "Quiz",
+      "date": "2026-08-21",
+      "points": null,
+      "room": "Brightspace",
+      "notes": "",
+      "flagged": false
+    },
+    {
+      "id": "a024",
+      "name": "Pathology Quiz 2 (Healing & Repair, Hemodynamics)",
+      "courseId": "pathology",
+      "type": "Quiz",
+      "date": "2026-08-23",
+      "points": 10,
+      "room": "Brightspace",
+      "notes": "Due Sunday.",
+      "flagged": false
+    },
+    {
+      "id": "a025",
+      "name": "Pathology Exam 2 (Module II)",
+      "courseId": "pathology",
+      "type": "Exam",
+      "date": "2026-08-24",
+      "points": 50,
+      "room": "Room 4141",
+      "notes": "Same day as Gross Anatomy Lab Midterm and Physiology Exam 2 (next-door collision \u2014 confirm no scheduling issue).",
+      "flagged": false
+    },
+    {
+      "id": "a026",
+      "name": "Physio II Blended Lecture 6",
+      "courseId": "physio",
+      "type": "Async Module",
+      "date": "2026-08-24",
+      "points": null,
+      "room": "Online",
+      "notes": "",
+      "flagged": false
+    },
+    {
+      "id": "a027",
+      "name": "Gross Anatomy Lab Midterm (Dry & Wet)",
+      "courseId": "grossanat",
+      "type": "Lab/Practical",
+      "date": "2026-08-25",
+      "points": 50,
+      "room": "Lab",
+      "notes": "Week 7. Same day as Physiology II Exam 2. Structure ID \u2014 correct spelling required for full credit.",
+      "flagged": false
+    },
+    {
+      "id": "a028",
+      "name": "Physio II Exam 2",
+      "courseId": "physio",
+      "type": "Exam",
+      "date": "2026-08-25",
+      "points": 58,
+      "room": "Room 2271",
+      "notes": "Week 7. Same day as Gross Anatomy Lab Midterm. FLAG: Individual point value is an even split of the 290 total across 5 exams (approx, not stated per-exam in syllabus) \u2014 confirm actual weighting with Dr. Gonsalves.",
+      "flagged": true
+    },
+    {
+      "id": "a029",
+      "name": "Gross Anatomy Exam 2",
+      "courseId": "grossanat",
+      "type": "Exam",
+      "date": "2026-08-28",
+      "points": 50,
+      "room": "Room 2271",
+      "notes": "",
+      "flagged": false
+    },
+    {
+      "id": "a030",
+      "name": "Spinal Anatomy Lab Midterm",
+      "courseId": "spinalanat",
+      "type": "Lab/Practical",
+      "date": "2026-08-28",
+      "points": 70,
+      "room": "Rooms 4121 (dry) & 4115 (wet)",
+      "notes": "Same day as Online Quiz #5 due and Gross Anatomy Exam 2.",
+      "flagged": false
+    },
+    {
+      "id": "a031",
+      "name": "Spinal Anatomy Online Quiz 5",
+      "courseId": "spinalanat",
+      "type": "Quiz",
+      "date": "2026-08-28",
+      "points": 2,
+      "room": "Brightspace",
+      "notes": "Same day as Lab Midterm.",
+      "flagged": false
+    },
+    {
+      "id": "a032",
+      "name": "Physio II Quiz 6 & 7",
+      "courseId": "physio",
+      "type": "Quiz",
+      "date": "2026-08-28",
+      "points": null,
+      "room": "Brightspace",
+      "notes": "Double quiz. Same day as Spinal Anatomy Lab Midterm and Quiz 5, and Gross Anatomy Exam 2.",
+      "flagged": false
+    },
+    {
+      "id": "a033",
+      "name": "Physio II Blended Lecture 7",
+      "courseId": "physio",
+      "type": "Async Module",
+      "date": "2026-08-31",
+      "points": null,
+      "room": "Online",
+      "notes": "",
+      "flagged": false
+    },
+    {
+      "id": "a034",
+      "name": "Spinal Anatomy Online Quiz 6",
+      "courseId": "spinalanat",
+      "type": "Quiz",
+      "date": "2026-09-04",
+      "points": 2,
+      "room": "Brightspace",
+      "notes": "",
+      "flagged": false
+    },
+    {
+      "id": "a035",
+      "name": "Physio II Quiz 8",
+      "courseId": "physio",
+      "type": "Quiz",
+      "date": "2026-09-04",
+      "points": null,
+      "room": "Brightspace",
+      "notes": "",
+      "flagged": false
+    },
+    {
+      "id": "a036",
+      "name": "Palpation OSCE - Thoracolumbar",
+      "courseId": "palpation",
+      "type": "OSCE",
+      "date": "2026-09-07",
+      "points": 20,
+      "room": "See lab schedule",
+      "notes": "Week 9, during assigned lab time.",
+      "flagged": false
+    },
+    {
+      "id": "a037",
+      "name": "Physio II Exam 3",
+      "courseId": "physio",
+      "type": "Exam",
+      "date": "2026-09-08",
+      "points": 58,
+      "room": "Room 2271",
+      "notes": "Week 9. FLAG: Individual point value is an even split of the 290 total across 5 exams (approx, not stated per-exam in syllabus) \u2014 confirm actual weighting with Dr. Gonsalves.",
+      "flagged": true
+    },
+    {
+      "id": "a038",
+      "name": "Biochem Exam 3 (Phospholipids)",
+      "courseId": "biochem",
+      "type": "Exam",
+      "date": "2026-09-09",
+      "points": 240,
+      "room": "Examplify",
+      "notes": "Week 9, Wed. 40 questions x 6pts.",
+      "flagged": false
+    },
+    {
+      "id": "a039",
+      "name": "Spinal Anatomy Exam 2",
+      "courseId": "spinalanat",
+      "type": "Exam",
+      "date": "2026-09-10",
+      "points": 70,
+      "room": "Room 2271, 1:30 PM",
+      "notes": "",
+      "flagged": false
+    },
+    {
+      "id": "a040",
+      "name": "Physio II Quiz 9",
+      "courseId": "physio",
+      "type": "Quiz",
+      "date": "2026-09-11",
+      "points": null,
+      "room": "Brightspace",
+      "notes": "",
+      "flagged": false
+    },
+    {
+      "id": "a041",
+      "name": "Pathology Quiz 3 (Neoplasia, Genetic & Congenital)",
+      "courseId": "pathology",
+      "type": "Quiz",
+      "date": "2026-09-13",
+      "points": 10,
+      "room": "Brightspace",
+      "notes": "Due Sunday.",
+      "flagged": false
+    },
+    {
+      "id": "a042",
+      "name": "Pathology Exam 3 (Module III)",
+      "courseId": "pathology",
+      "type": "Exam",
+      "date": "2026-09-14",
+      "points": 50,
+      "room": "Room 4141",
+      "notes": "",
+      "flagged": false
+    },
+    {
+      "id": "a043",
+      "name": "Physio II Blended Lecture 8",
+      "courseId": "physio",
+      "type": "Async Module",
+      "date": "2026-09-14",
+      "points": null,
+      "room": "Online",
+      "notes": "",
+      "flagged": false
+    },
+    {
+      "id": "a044",
+      "name": "Chiro Theory Exam 2",
+      "courseId": "chirotheory",
+      "type": "Exam",
+      "date": "2026-09-16",
+      "points": 100,
+      "room": "Room 2271",
+      "notes": "Week 10, Wed.",
+      "flagged": false
+    },
+    {
+      "id": "a045",
+      "name": "Spinal Anatomy Online Quiz 7",
+      "courseId": "spinalanat",
+      "type": "Quiz",
+      "date": "2026-09-18",
+      "points": 2,
+      "room": "Brightspace",
+      "notes": "",
+      "flagged": false
+    },
+    {
+      "id": "a046",
+      "name": "Physio II Quiz 10",
+      "courseId": "physio",
+      "type": "Quiz",
+      "date": "2026-09-18",
+      "points": null,
+      "room": "Brightspace",
+      "notes": "",
+      "flagged": false
+    },
+    {
+      "id": "a047",
+      "name": "Physio II Blended Lecture 9",
+      "courseId": "physio",
+      "type": "Async Module",
+      "date": "2026-09-21",
+      "points": null,
+      "room": "Online",
+      "notes": "",
+      "flagged": false
+    },
+    {
+      "id": "a048",
+      "name": "Physio II Group Discussion Topic",
+      "courseId": "physio",
+      "type": "Presentation",
+      "date": "2026-09-21",
+      "points": 5,
+      "room": "Online",
+      "notes": "Week 11.",
+      "flagged": false
+    },
+    {
+      "id": "a049",
+      "name": "Gross Anatomy Exam 3",
+      "courseId": "grossanat",
+      "type": "Exam",
+      "date": "2026-09-24",
+      "points": 50,
+      "room": "Room 2271",
+      "notes": "",
+      "flagged": false
+    },
+    {
+      "id": "a050",
+      "name": "Spinal Anatomy Online Quiz 8",
+      "courseId": "spinalanat",
+      "type": "Quiz",
+      "date": "2026-09-25",
+      "points": 2,
+      "room": "Brightspace",
+      "notes": "",
+      "flagged": false
+    },
+    {
+      "id": "a051",
+      "name": "Physio II Blended Lecture 10",
+      "courseId": "physio",
+      "type": "Async Module",
+      "date": "2026-09-28",
+      "points": null,
+      "room": "Online",
+      "notes": "",
+      "flagged": false
+    },
+    {
+      "id": "a052",
+      "name": "Physio II Exam 4",
+      "courseId": "physio",
+      "type": "Exam",
+      "date": "2026-09-29",
+      "points": 58,
+      "room": "Room 2271",
+      "notes": "Week 12. FLAG: Individual point value is an even split of the 290 total across 5 exams (approx, not stated per-exam in syllabus) \u2014 confirm actual weighting with Dr. Gonsalves.",
+      "flagged": true
+    },
+    {
+      "id": "a053",
+      "name": "Biochem Exam 4 (Nucleotides)",
+      "courseId": "biochem",
+      "type": "Exam",
+      "date": "2026-09-30",
+      "points": 240,
+      "room": "Examplify",
+      "notes": "Week 12, Wed. 40 questions x 6pts. Same day as Gross Anatomy Drawing Assignment due.",
+      "flagged": false
+    },
+    {
+      "id": "a054",
+      "name": "Gross Anatomy Drawing Assignment",
+      "courseId": "grossanat",
+      "type": "Project",
+      "date": "2026-09-30",
+      "points": 30,
+      "room": "",
+      "notes": "FLAG - DATE CONFLICT: Evaluation Schedule and weekly calendar both say Sept 30. A separate sentence later in the syllabus says 'due on Wednesday October 29th.' Spreadsheet confirms Sept 30. Recommend confirming with Dr. Lynch; Sept 30 used here as most-supported date.",
+      "flagged": true
+    },
+    {
+      "id": "a055",
+      "name": "Spinal Anatomy Online Quiz 9",
+      "courseId": "spinalanat",
+      "type": "Quiz",
+      "date": "2026-10-02",
+      "points": 2,
+      "room": "Brightspace",
+      "notes": "",
+      "flagged": false
+    },
+    {
+      "id": "a056",
+      "name": "Physio II Quiz 11",
+      "courseId": "physio",
+      "type": "Quiz",
+      "date": "2026-10-02",
+      "points": null,
+      "room": "Brightspace",
+      "notes": "",
+      "flagged": false
+    },
+    {
+      "id": "a057",
+      "name": "Gross Anatomy Lab Final (Dry & Wet)",
+      "courseId": "grossanat",
+      "type": "Lab/Practical",
+      "date": "2026-10-05",
+      "points": 50,
+      "room": "Lab",
+      "notes": "Week 13. Same day as Palpation Cervical OSCE and Pathology Group Presentations begin. Correct spelling required for full credit.",
+      "flagged": false
+    },
+    {
+      "id": "a058",
+      "name": "Pathology Group Presentations",
+      "courseId": "pathology",
+      "type": "Presentation",
+      "date": "2026-10-05",
+      "points": 70,
+      "room": "Room 4141",
+      "notes": "Window: Oct 5-9. Confirm your group's exact presentation day. Same week as Gross Anatomy Lab Final and Palpation Cervical OSCE.",
+      "flagged": false
+    },
+    {
+      "id": "a059",
+      "name": "Palpation OSCE - Cervical",
+      "courseId": "palpation",
+      "type": "OSCE",
+      "date": "2026-10-05",
+      "points": 20,
+      "room": "See lab schedule",
+      "notes": "Week 13. Same day as Gross Anatomy Lab Final and Pathology Presentations begin.",
+      "flagged": false
+    },
+    {
+      "id": "a060",
+      "name": "Physio II Blended Lecture 11",
+      "courseId": "physio",
+      "type": "Async Module",
+      "date": "2026-10-05",
+      "points": null,
+      "room": "Online",
+      "notes": "",
+      "flagged": false
+    },
+    {
+      "id": "a061",
+      "name": "Spinal Anatomy Exam 3",
+      "courseId": "spinalanat",
+      "type": "Exam",
+      "date": "2026-10-08",
+      "points": 70,
+      "room": "Room 2271, 1:30 PM",
+      "notes": "",
+      "flagged": false
+    },
+    {
+      "id": "a062",
+      "name": "Spinal Anatomy Lab Final",
+      "courseId": "spinalanat",
+      "type": "Lab/Practical",
+      "date": "2026-10-09",
+      "points": 70,
+      "room": "Rooms 4121 (dry) & 4115 (wet)",
+      "notes": "Same day as Online Quiz #10 due. No phones/tablets/recording devices allowed in lab \u2014 reportable offense.",
+      "flagged": false
+    },
+    {
+      "id": "a063",
+      "name": "Spinal Anatomy Online Quiz 10",
+      "courseId": "spinalanat",
+      "type": "Quiz",
+      "date": "2026-10-09",
+      "points": 2,
+      "room": "Brightspace",
+      "notes": "Same day as Lab Final.",
+      "flagged": false
+    },
+    {
+      "id": "a064",
+      "name": "Physio II Blended Lecture 12",
+      "courseId": "physio",
+      "type": "Async Module",
+      "date": "2026-10-12",
+      "points": null,
+      "room": "Online",
+      "notes": "",
+      "flagged": false
+    },
+    {
+      "id": "a065",
+      "name": "Gross Anatomy Exam 4",
+      "courseId": "grossanat",
+      "type": "Exam",
+      "date": "2026-10-13",
+      "points": 50,
+      "room": "Room 2271",
+      "notes": "",
+      "flagged": false
+    },
+    {
+      "id": "a066",
+      "name": "Physio II Exam 5",
+      "courseId": "physio",
+      "type": "Exam",
+      "date": "2026-10-13",
+      "points": 58,
+      "room": "Room 2271",
+      "notes": "Week 14. FLAG: Individual point value is an even split of the 290 total across 5 exams (approx, not stated per-exam in syllabus) \u2014 confirm actual weighting with Dr. Gonsalves.",
+      "flagged": true
+    },
+    {
+      "id": "a067",
+      "name": "Biochem Final Exam",
+      "courseId": "biochem",
+      "type": "Final",
+      "date": "2026-10-16",
+      "points": 420,
+      "room": "Room 4141, 8:30 AM",
+      "notes": "60 questions x 7pts. Note: different room than regular lecture.",
+      "flagged": false
+    },
+    {
+      "id": "a068",
+      "name": "Physio II Final Quiz 12",
+      "courseId": "physio",
+      "type": "Quiz",
+      "date": "2026-10-16",
+      "points": null,
+      "room": "Brightspace",
+      "notes": "Same day as Biochem Final Exam.",
+      "flagged": false
+    },
+    {
+      "id": "a069",
+      "name": "Gross Anatomy Final Exam",
+      "courseId": "grossanat",
+      "type": "Final",
+      "date": "2026-10-19",
+      "points": 100,
+      "room": "Room 4141, 2:30-3:20 PM",
+      "notes": "Same day as Palpation Final Exam and Pathology Quiz 4 due.",
+      "flagged": false
+    },
+    {
+      "id": "a070",
+      "name": "Pathology Quiz 4 (Immune, Nutritional & Environmental)",
+      "courseId": "pathology",
+      "type": "Quiz",
+      "date": "2026-10-19",
+      "points": 10,
+      "room": "Brightspace",
+      "notes": "Due Monday. Same day as Gross Anatomy Final and Palpation Final Exam.",
+      "flagged": false
+    },
+    {
+      "id": "a071",
+      "name": "Palpation Final Exam (Written)",
+      "courseId": "palpation",
+      "type": "Final",
+      "date": "2026-10-19",
+      "points": 40,
+      "room": "Room 4141, 9:30 AM",
+      "notes": "Same day as Gross Anatomy Final Exam and Pathology Quiz 4.",
+      "flagged": false
+    },
+    {
+      "id": "a072",
+      "name": "Pathology Final Exam (Module IV)",
+      "courseId": "pathology",
+      "type": "Final",
+      "date": "2026-10-20",
+      "points": 100,
+      "room": "Room 4141, 12:30 PM",
+      "notes": "Same day as Spinal Anatomy Summative Exam.",
+      "flagged": false
+    },
+    {
+      "id": "a073",
+      "name": "Spinal Anatomy Summative (Final) Exam",
+      "courseId": "spinalanat",
+      "type": "Final",
+      "date": "2026-10-20",
+      "points": 70,
+      "room": "Room 4141, 1:30 PM",
+      "notes": "Same day as Pathology Final Exam.",
+      "flagged": false
+    },
+    {
+      "id": "a074",
+      "name": "Chiro Theory Final Exam (Exam 3)",
+      "courseId": "chirotheory",
+      "type": "Final",
+      "date": "2026-10-21",
+      "points": 100,
+      "room": "Room 4141, 10:30 AM",
+      "notes": "Finals week. Same day as Physiology II Final Exam.",
+      "flagged": false
+    },
+    {
+      "id": "a075",
+      "name": "Physio II Final Exam (Summative)",
+      "courseId": "physio",
+      "type": "Final",
+      "date": "2026-10-21",
+      "points": 100,
+      "room": "Room 2271",
+      "notes": "Week 15, Wednesday. Same day as Chiro Theory Final Exam.",
+      "flagged": false
+    },
+    {
+      "id": "a076",
+      "name": "Biochem Project",
+      "courseId": "biochem",
+      "type": "Project",
+      "date": null,
+      "points": 50,
+      "room": "",
+      "notes": "FLAG: No specific due date given in syllabus \u2014 only stated 'due before sitting for the final exam' (before Oct 16). Confirm exact date with Dr. Shaw.",
+      "flagged": true
+    },
+    {
+      "id": "a077",
+      "name": "Biochem Quizzes 1-10 (Brightspace)",
+      "courseId": "biochem",
+      "type": "Quiz",
+      "date": null,
+      "points": 100,
+      "room": "Brightspace",
+      "notes": "FLAG: No specific due dates listed in syllabus or spreadsheet. 10 quizzes, 10 questions x 1pt each. Likely released weekly \u2014 check Brightspace and fill in real dates as posted.",
+      "flagged": true
+    },
+    {
+      "id": "a078",
+      "name": "Gross Anatomy Quizzes 1-10",
+      "courseId": "grossanat",
+      "type": "Quiz",
+      "date": null,
+      "points": 20,
+      "room": "",
+      "notes": "FLAG: Syllabus states 10 quizzes given 'sporadically throughout the term' with no fixed dates. Add dates as announced.",
+      "flagged": true
+    },
+    {
+      "id": "a079",
+      "name": "Pathology Async Study Aids (x8)",
+      "courseId": "pathology",
+      "type": "Async Module",
+      "date": null,
+      "points": 40,
+      "room": "Brightspace",
+      "notes": "FLAG: Syllabus lists '8 async study aids x 5pts' but the weekly calendar shows more than 8 async activities per week (mix of graded study aids and ungraded review/exam-prep async items). Exactly which 8 count toward the 40 graded points is unclear from the syllabus \u2014 confirm with Dr. Taylor.",
+      "flagged": true
+    }
+  ]
+};
+
+</script>
+<script>
+/* ============================================================
+   Palmer Companion — Application Logic
+   ============================================================ */
+
+(function () {
+  "use strict";
+
+  // ---------------------------------------------------------
+  // Icons (inline SVG strings, line-art style)
+  // ---------------------------------------------------------
+  const ICONS = {
+    leaf: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20c8-1 14-7 15-15C11 6 5 12 4 20Z"/><path d="M6 18c3-4 6-7 12-11"/></svg>',
+    branch: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2v20M12 8c-3-1-5-3-5-6M12 13c3-1 6-4 7-8M12 17c-2 1-4 3-4 5M12 12c2 1 4 3 4 6"/></svg>',
+    feather: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 4C10 6 4 12 4 20c8 0 14-6 16-16Z"/><path d="M8 16l8-8M6 18l3-3"/></svg>',
+    compass: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M15 9l-2 6-6 2 2-6z"/></svg>',
+    shell: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 18c0-7 4-13 8-13s8 6 8 13c-2-2-4-3-8-3s-6 1-8 3Z"/><path d="M12 5v13M9 8v9M15 8v9"/></svg>',
+    wave: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 15c2-2 4-2 6 0s4 2 6 0 4-2 6 0M2 10c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></svg>',
+    sun: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4.5"/><path d="M12 3v2M12 19v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M3 12h2M19 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></svg>',
+    anchor: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="5" r="2"/><path d="M12 7v14M6 12H2c0 5 4 8 10 9M18 12h4c0 5-4 8-10 9M6 12c0-2 2-3 6-3s6 1 6 3"/></svg>',
+    sprig: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 22V6"/><path d="M12 10c-3 0-5-2-5-5 3 0 5 2 5 5ZM12 14c3 0 5-2 5-5-3 0-5 2-5 5ZM12 6c-2 0-3-1.5-3-4 2 0 3 1.5 3 4Z"/></svg>',
+    book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5c2-1 5-1 8 1 3-2 6-2 8-1v14c-2-1-5-1-8 1-3-2-6-2-8-1Z"/><path d="M12 6v14"/></svg>',
+    home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1Z"/></svg>',
+    today: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 9h16M9 3v4M15 3v4"/><circle cx="12" cy="14" r="2.2"/></svg>',
+    week: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 9h16M9 3v4M15 3v4M8 13h2M14 13h2M8 16h2M14 16h2"/></svg>',
+    calendar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 9h16M9 3v4M15 3v4"/></svg>',
+    list: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>',
+    warn: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l10 18H2Z"/><path d="M12 9v6M12 17.5h.01"/></svg>',
+    flask: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 3h6M10 3v6l-6 10a1.5 1.5 0 0 0 1.3 2.3h13.4A1.5 1.5 0 0 0 20 19L14 9V3"/></svg>',
+    grade: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l3 6 6.5.6-5 4.4 1.5 6.4L12 17l-6 3.4L7.5 14l-5-4.4L9 9.6Z"/></svg>',
+    finals: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2v6M8 4l4 4 4-4M6 22c0-4 3-7 6-7s6 3 6 7"/></svg>',
+    notes: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 4h11l3 3v13H5Z"/><path d="M16 4v3h3M8 12h8M8 16h5"/></svg>',
+    search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>',
+    check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 12l5 5L20 6"/></svg>',
+    chevLeft: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 5l-7 7 7 7"/></svg>',
+    chevRight: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 5l7 7-7 7"/></svg>',
+    menu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
+    close: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+    flower: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="2.3"/><circle cx="12" cy="6" r="3"/><circle cx="17" cy="9" r="3"/><circle cx="17" cy="15" r="3"/><circle cx="12" cy="18" r="3"/><circle cx="7" cy="15" r="3"/><circle cx="7" cy="9" r="3"/></svg>',
+    moon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>',
+    sunSmall: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
+    timer: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6M12 2v2"/></svg>',
+    music: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>',
+    sparkleIcon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2l1.6 5.4L19 9l-5.4 1.6L12 16l-1.6-5.4L5 9l5.4-1.6Z"/><path d="M19 15l.7 2.3L22 18l-2.3.7L19 21l-.7-2.3L16 18l2.3-.7Z"/></svg>',
+    sprout: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21V11"/><path d="M12 14c-4 0-6-2.5-6-6.5C10 7.5 12 10 12 14ZM12 11c3.5 0 5.5-2 5.5-5.5C13.8 5.5 12 8 12 11Z"/></svg>',
+    target: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></svg>',
+    trophy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 4h10v5a5 5 0 0 1-10 0Z"/><path d="M7 5H4a3 3 0 0 0 3 5M17 5h3a3 3 0 0 1-3 5M10 19h4M12 15v4"/></svg>',
+  };
+
+  function icon(name, cls) {
+    return `<span class="${cls || ''}" aria-hidden="true">${ICONS[name] || ""}</span>`;
+  }
+
+  // ---------------------------------------------------------
+  // V2 — decorative botanical corner art (subtle line-drawn SVG)
+  // These are pure decoration layered into hero/banner corners —
+  // they never carry information, so they're safe to add freely.
+  // ---------------------------------------------------------
+  const DECOR = {
+    fern: `<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M50 95V15"/><path d="M50 20c8-4 16-3 20 4-8 1-15 0-20-4ZM50 30c10-4 19-2 24 6-9 1-17 0-24-6ZM50 40c-10-4-19-2-24 6 9 1 17 0 24-6ZM50 50c10-4 19-2 24 6-9 1-17 0-24-6ZM50 60c-10-4-19-2-24 6 9 1 17 0 24-6ZM50 70c8-3 15-1 19 5-7 1-14 0-19-5Z"/></svg>`,
+    wildflowerSprig: `<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M50 95V30"/><circle cx="50" cy="20" r="6"/><circle cx="38" cy="26" r="5"/><circle cx="62" cy="26" r="5"/><circle cx="50" cy="10" r="5"/><path d="M50 55c-10 2-16 8-18 16M50 45c10 2 16 8 18 16"/></svg>`,
+    seaOats: `<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M30 95c0-30 6-55 6-70M55 95c0-35 8-60 10-78M75 95c0-25 4-45 2-60"/><path d="M36 40c3-2 3-5 1-7M36 48c3-2 3-5 1-7M36 56c3-2 3-5 1-7M65 30c3-2 3-5 1-7M65 38c3-2 3-5 1-7M65 46c3-2 3-5 1-7M77 50c2-2 2-4 0-6M77 58c2-2 2-4 0-6"/></svg>`,
+    shellPair: `<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M20 70c0-25 12-42 24-42s24 17 24 42c-6-6-13-9-24-9s-18 3-24 9Z"/><path d="M44 30v40M32 34v34M56 34v34"/><path d="M60 85c0-16 8-27 16-27s16 11 16 27c-4-4-9-6-16-6s-12 2-16 6Z"/></svg>`,
+    eucalyptus: `<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M50 96V8"/><circle cx="42" cy="24" r="6"/><circle cx="58" cy="34" r="6"/><circle cx="40" cy="46" r="6"/><circle cx="60" cy="56" r="6"/><circle cx="42" cy="70" r="6"/><circle cx="58" cy="80" r="6"/></svg>`,
+    driftwood: `<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M10 70c15-25 30-10 45-30s25-10 35-25M22 62c3 3 3 7 0 10M45 45c3 3 3 7 0 10M68 25c3 3 3 7 0 10"/></svg>`,
+  };
+  function decor(name, cls, styleExtra) {
+    return `<div class="${cls || ""}" style="${styleExtra || ""}" aria-hidden="true">${DECOR[name] || ""}</div>`;
+  }
+
+  // ---------------------------------------------------------
+  // V3 — torn-paper divider (replaces the plain hairline divider)
+  // ---------------------------------------------------------
+  const TORN_PATH = "M0 6 L20 14 L45 4 L70 18 L95 8 L120 20 L145 6 L170 16 L195 3 L220 19 L245 9 L270 15 L295 5 L320 20 L345 7 L370 17 L395 4 L420 18 L445 8 L470 14 L495 5 L520 19 L545 9 L570 15 L595 3 L620 18 L645 6 L670 16 L695 4 L720 20 L745 8 L770 14 L795 5 L820 19 L845 9 L870 15 L895 3 L920 17 L945 7 L970 13 L1000 8 L1000 40 L0 40 Z";
+  function tornDividerHtml() {
+    return `<div class="torn-divider" aria-hidden="true"><svg viewBox="0 0 1000 40" preserveAspectRatio="none"><path d="${TORN_PATH}" fill="var(--outer-paper)"/></svg></div>`;
+  }
+
+  const BLOOM_VARIANTS = {
+    seaglass: `<g stroke="#557a63" stroke-width="1.4" opacity="0.85"><path d="M28 50V18"/><path d="M28 22c8-4 15-2 19 6-8 1-15-1-19-6ZM28 30c-8-4-15-2-19 6 8 1 15-1 19-6ZM28 38c8-4 15-2 19 6-8 1-15-1-19-6Z" fill="#86ab97" fill-opacity="0.25"/></g>`,
+    coral: `<g stroke="#b5624a" stroke-width="1.4" opacity="0.85"><circle cx="28" cy="28" r="8" fill="#dd977f" fill-opacity="0.3"/><path d="M28 28c-8-3-13-10-11-18 8 1 14 8 15 18M28 28c8-3 13-10 11-18-8 1-14 8-15 18M28 28c-3-8-1-15 6-20 5 6 5 15-1 20M28 28c3-8 1-15-6-20-5 6-5 15 1 20"/></g>`,
+    dustyblue: `<g stroke="#4f7286" stroke-width="1.4" opacity="0.85"><path d="M12 42c0-14 7-24 14-24s14 10 14 24c-4-3-8-5-14-5s-10 2-14 5Z" fill="#8ba7b9" fill-opacity="0.25"/><path d="M26 20v18"/></g>`,
+    sand: `<g stroke="#a17f3f" stroke-width="1.4" opacity="0.85"><circle cx="28" cy="24" r="7" fill="#d6b981" fill-opacity="0.3"/><path d="M28 31v18M20 40c3-3 5-3 8 0M36 40c-3-3-5-3-8 0"/></g>`,
+    sage: `<g stroke="#6f7852" stroke-width="1.4" opacity="0.85"><path d="M28 50c-10-2-16-8-18-16M28 50c10-2 16-8 18-16" fill="none"/><ellipse cx="28" cy="24" rx="6" ry="9" fill="#a7af86" fill-opacity="0.3"/></g>`,
+  };
+  function pressedBloomSvg(colorKey) {
+    const variant = BLOOM_VARIANTS[colorKey] || BLOOM_VARIANTS.seaglass;
+    return `<svg class="pressed-bloom" viewBox="0 0 56 56" fill="none" aria-hidden="true">${variant}</svg>`;
+  }
+
+  // ---------------------------------------------------------
+  // V2 — animated counters (progressive count-up, respects reduced motion)
+  // ---------------------------------------------------------
+  function prefersReducedMotion() {
+    return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  }
+
+  function animateCounter(node, target, opts) {
+    opts = opts || {};
+    const decimals = opts.decimals || 0;
+    const suffix = opts.suffix || "";
+    if (!node) return;
+    if (prefersReducedMotion()) {
+      node.textContent = target.toFixed(decimals) + suffix;
+      return;
+    }
+    const duration = 900;
+    const start = performance.now();
+    function tick(now) {
+      const p = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - p, 3);
+      const val = target * eased;
+      node.textContent = val.toFixed(decimals) + suffix;
+      if (p < 1) requestAnimationFrame(tick);
+      else node.textContent = target.toFixed(decimals) + suffix;
+    }
+    requestAnimationFrame(tick);
+  }
+
+  // ---------------------------------------------------------
+  // V2 — sparkle burst + bounce, triggered only on completion
+  // ---------------------------------------------------------
+  function triggerSparkle(anchorEl) {
+    if (prefersReducedMotion() || !anchorEl) return;
+    const rect = anchorEl.getBoundingClientRect();
+    const burst = document.createElement("div");
+    burst.className = "sparkle-burst";
+    burst.style.left = rect.left + rect.width / 2 + "px";
+    burst.style.top = rect.top + rect.height / 2 + "px";
+    burst.style.position = "fixed";
+    const n = 6;
+    for (let i = 0; i < n; i++) {
+      const s = document.createElement("span");
+      const angle = (Math.PI * 2 * i) / n;
+      const dist = 18 + Math.random() * 10;
+      s.style.setProperty("--sx", Math.cos(angle) * dist + "px");
+      s.style.setProperty("--sy", Math.sin(angle) * dist + "px");
+      s.style.background = ["#d6b981", "#dd977f", "#86ab97"][i % 3];
+      burst.appendChild(s);
+    }
+    document.body.appendChild(burst);
+    setTimeout(() => burst.remove(), 750);
+  }
+
+  // ---------------------------------------------------------
+  // V2 — study streak (derived from completionLog, additive-only state)
+  // ---------------------------------------------------------
+  function computeStreak() {
+    const days = new Set(Object.values(STATE.completionLog));
+    let streak = 0;
+    let cursor = todayDate();
+    // today counts if something was completed today OR streak simply starts counting from yesterday
+    while (true) {
+      const iso = isoFromDate(cursor);
+      if (days.has(iso)) {
+        streak++;
+        cursor.setDate(cursor.getDate() - 1);
+      } else if (isoFromDate(todayDate()) === iso) {
+        // nothing completed yet today — don't break the streak on today specifically
+        cursor.setDate(cursor.getDate() - 1);
+      } else {
+        break;
+      }
+    }
+    return streak;
+  }
+
+  function plantStageSvg(percent) {
+    // 5 growth stages driven purely by term completion percent — decorative only
+    if (percent >= 80) {
+      return `<svg viewBox="0 0 24 24" class="plant-stage" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22V8"/><path d="M12 12c-4.5 0-7-2.5-7-7 5 0 7 2.5 7 7ZM12 8c4.5 0 7-2.5 7-7-5 0-7 2.5-7 7ZM12 15c-3.5 0-5.5-2-5.5-5.5C10.3 9.5 12 12 12 15ZM12 12c3.5 0 5.5-2 5.5-5.5C13.7 6.5 12 9 12 12Z"/></svg>`;
+    }
+    if (percent >= 55) {
+      return `<svg viewBox="0 0 24 24" class="plant-stage" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22V11"/><path d="M12 14c-3.5 0-5.5-2-5.5-5.5C10.3 8.5 12 11 12 14ZM12 11c3.5 0 5.5-2 5.5-5.5C13.7 5.5 12 8 12 11Z"/></svg>`;
+    }
+    if (percent >= 25) {
+      return `<svg viewBox="0 0 24 24" class="plant-stage" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22V15"/><path d="M12 16c-2.5 0-4-1.5-4-4 3 0 4 1.5 4 4Z"/></svg>`;
+    }
+    if (percent > 0) {
+      return `<svg viewBox="0 0 24 24" class="plant-stage" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22v-4"/><path d="M12 18c0-2 1-3 2.5-3"/></svg>`;
+    }
+    return `<svg viewBox="0 0 24 24" class="plant-stage" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.5"><path d="M6 21h12M12 21c0-4 0-8 0-8"/><ellipse cx="12" cy="12" rx="3" ry="1.5"/></svg>`;
+  }
+
+  // ---------------------------------------------------------
+  // V2 — daily encouragement (rotates by day-of-year, no repetition feel)
+  // ---------------------------------------------------------
+  const QUOTES = [
+    { text: "Small steady sessions beat one heroic night every time.", by: "study wisdom" },
+    { text: "You don't have to see the whole staircase, just the next step.", by: "M.L. King Jr." },
+    { text: "Progress is progress, no matter how small the print.", by: "study wisdom" },
+    { text: "The cadaver lab is patient. So can you be.", by: "Palmer tradition" },
+    { text: "Rest is part of studying, not a break from it.", by: "study wisdom" },
+    { text: "One system at a time — the body forgives a slow learner.", by: "study wisdom" },
+    { text: "Consistency is a quieter kind of discipline than intensity.", by: "study wisdom" },
+    { text: "You are allowed to go slowly. You are not allowed to give up.", by: "study wisdom" },
+    { text: "Every exam you've survived so far, you also doubted you would.", by: "study wisdom" },
+    { text: "Understanding compounds quietly, like interest.", by: "study wisdom" },
+  ];
+  const VERSES = [
+    { text: "Trust in the Lord with all your heart, and do not lean on your own understanding.", by: "Proverbs 3:5" },
+    { text: "I can do all things through him who strengthens me.", by: "Philippians 4:13" },
+    { text: "Commit to the Lord whatever you do, and he will establish your plans.", by: "Proverbs 16:3" },
+    { text: "Be strong and courageous. Do not be afraid; do not be discouraged.", by: "Joshua 1:9" },
+    { text: "The Lord is my shepherd; I shall not want.", by: "Psalm 23:1" },
+    { text: "Cast all your anxiety on him because he cares for you.", by: "1 Peter 5:7" },
+    { text: "She is clothed with strength and dignity, and she laughs without fear of the future.", by: "Proverbs 31:25" },
+    { text: "For I know the plans I have for you, plans to prosper you and not to harm you.", by: "Jeremiah 29:11" },
+    { text: "Come to me, all who labor and are heavy laden, and I will give you rest.", by: "Matthew 11:28" },
+    { text: "The Lord is near to the brokenhearted and saves the crushed in spirit.", by: "Psalm 34:18" },
+    { text: "Let us not grow weary of doing good, for in due season we will reap.", by: "Galatians 6:9" },
+    { text: "Wait for the Lord; be strong, and let your heart take courage.", by: "Psalm 27:14" },
+    { text: "Do not be anxious about anything, but in everything, by prayer, present your requests to God.", by: "Philippians 4:6" },
+    { text: "He gives strength to the weary and increases the power of the weak.", by: "Isaiah 40:29" },
+    { text: "This is the day that the Lord has made; let us rejoice and be glad in it.", by: "Psalm 118:24" },
+    { text: "And let us not grow weary while doing good, for in due time we shall reap.", by: "Galatians 6:9" },
+    { text: "Be still, and know that I am God.", by: "Psalm 46:10" },
+    { text: "The Lord will fight for you; you need only to be still.", by: "Exodus 14:14" },
+    { text: "Delight yourself in the Lord, and he will give you the desires of your heart.", by: "Psalm 37:4" },
+    { text: "Every good gift and every perfect gift is from above.", by: "James 1:17" },
+  ];
+  function dayOfYear() {
+    const now = new Date();
+    const start = new Date(now.getFullYear(), 0, 0);
+    return Math.floor((now - start) / 86400000);
+  }
+  function dailyQuote() {
+    if (STATE.showVerse) return VERSES[dayOfYear() % VERSES.length];
+    return QUOTES[dayOfYear() % QUOTES.length];
+  }
+
+  // ---------------------------------------------------------
+  // V4 — Verse of the Day card (Home page, independent of the
+  // existing Notes & Resources verse toggle — always shown)
+  // ---------------------------------------------------------
+  function todaysVerse() {
+    return VERSES[dayOfYear() % VERSES.length];
+  }
+
+  // ---------------------------------------------------------
+  // V2 — greeting (time-of-day aware, editable display name)
+  // ---------------------------------------------------------
+  function timeGreeting() {
+    const h = new Date().getHours();
+    if (h < 5) return "Still up";
+    if (h < 12) return "Good morning";
+    if (h < 17) return "Good afternoon";
+    if (h < 21) return "Good evening";
+    return "Good evening";
+  }
+
+  // ---------------------------------------------------------
+  // V2 — circular progress ring (SVG), used on course pages & grade tracker
+  // ---------------------------------------------------------
+  function progressRingSvg(percent, colorVar, size) {
+    size = size || 84;
+    const stroke = 8;
+    const r = (size - stroke) / 2;
+    const c = 2 * Math.PI * r;
+    const pct = Math.max(0, Math.min(100, percent || 0));
+    const offset = c - (pct / 100) * c;
+    return `<svg class="progress-ring" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">
+      <circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="var(--paper-deep)" stroke-width="${stroke}" />
+      <circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${colorVar}" stroke-width="${stroke}"
+        stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${offset}" />
+    </svg>`;
+  }
+
+  // ---------------------------------------------------------
+  // V2 — term progress (percent of all dated assessments marked complete)
+  // ---------------------------------------------------------
+  function termProgressPercent() {
+    const dated = ASSESSMENTS.filter((a) => a.date);
+    if (!dated.length) return 0;
+    const done = dated.filter((a) => getStatus(a.id) === "complete").length;
+    return (done / dated.length) * 100;
+  }
+
+  // ---------------------------------------------------------
+  // Data references
+  // ---------------------------------------------------------
+  const COURSES = APP_DATA.courses;
+  const ASSESSMENTS = APP_DATA.assessments;
+  const courseById = Object.fromEntries(COURSES.map((c) => [c.id, c]));
+
+  const TYPE_META = {
+    Exam: { color: "seaglass", icon: "book" },
+    Final: { color: "coral", icon: "finals" },
+    Quiz: { color: "dustyblue", icon: "list" },
+    "Lab/Practical": { color: "coral", icon: "flask" },
+    OSCE: { color: "coral", icon: "flask" },
+    Project: { color: "sand", icon: "sprig" },
+    Presentation: { color: "sand", icon: "sprig" },
+    "Async Module": { color: "sage", icon: "leaf" },
+  };
+
+  const STATUS_ORDER = ["not-started", "studying", "ready", "complete"];
+  const STATUS_LABEL = {
+    "not-started": "Not started",
+    studying: "Studying",
+    ready: "Ready",
+    complete: "Complete",
+  };
+
+  // ---------------------------------------------------------
+  // Persistent state (localStorage)
+  // ---------------------------------------------------------
+  const STORAGE_KEY = "palmerCompanionState_v1";
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) throw new Error("empty");
+      const parsed = JSON.parse(raw);
+      return Object.assign(
+        { status: {}, scores: {}, notes: {}, lastPage: "home", completionLog: {}, theme: "day", showVerse: false, userName: "" },
+        parsed
+      );
+    } catch (e) {
+      return { status: {}, scores: {}, notes: {}, lastPage: "home", completionLog: {}, theme: "day", showVerse: false, userName: "" };
+    }
+  }
+
+  let STATE = loadState();
+  let saveTimer = null;
+
+  function persist() {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(() => {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(STATE));
+        flashSaveIndicator();
+      } catch (e) {
+        console.warn("Palmer Companion: could not save to localStorage", e);
+        showToast("Could not save — your browser storage may be full or disabled.");
+      }
+    }, 150);
+  }
+
+  function flashSaveIndicator() {
+    const el = document.getElementById("saveIndicator");
+    if (!el) return;
+    el.textContent = "Saved just now";
+    el.classList.add("show");
+  }
+
+  function getStatus(id) {
+    return STATE.status[id] || "not-started";
+  }
+  function setStatus(id, status) {
+    STATE.status[id] = status;
+    // Additive: log the date whenever something becomes complete, purely for
+    // the Study Streak feature. Does not change status-cycling behavior.
+    if (status === "complete") {
+      STATE.completionLog[id] = isoFromDate(todayDate());
+    } else {
+      delete STATE.completionLog[id];
+    }
+    persist();
+  }
+  function cycleStatus(id) {
+    const cur = getStatus(id);
+    const idx = STATUS_ORDER.indexOf(cur);
+    const next = STATUS_ORDER[(idx + 1) % STATUS_ORDER.length];
+    setStatus(id, next);
+    return next;
+  }
+  function getScore(id) {
+    return STATE.scores[id];
+  }
+  function setScore(id, val) {
+    if (val === "" || val === null || isNaN(val)) {
+      delete STATE.scores[id];
+    } else {
+      STATE.scores[id] = Number(val);
+    }
+    persist();
+  }
+  function getNote(key) {
+    return STATE.notes[key] || "";
+  }
+  function setNote(key, val) {
+    STATE.notes[key] = val;
+    persist();
+  }
+
+  // ---------------------------------------------------------
+  // Date helpers
+  // ---------------------------------------------------------
+  function parseDate(iso) {
+    if (!iso) return null;
+    const [y, m, d] = iso.split("-").map(Number);
+    return new Date(y, m - 1, d);
+  }
+  function todayDate() {
+    const t = new Date();
+    return new Date(t.getFullYear(), t.getMonth(), t.getDate());
+  }
+  function daysBetween(a, b) {
+    return Math.round((b - a) / 86400000);
+  }
+  function fmtDate(iso, opts) {
+    const d = parseDate(iso);
+    if (!d) return "";
+    opts = opts || { month: "short", day: "numeric" };
+    return d.toLocaleDateString("en-US", opts);
+  }
+  function relativeLabel(iso) {
+    const d = parseDate(iso);
+    if (!d) return "";
+    const diff = daysBetween(todayDate(), d);
+    if (diff === 0) return "Today";
+    if (diff === 1) return "Tomorrow";
+    if (diff === -1) return "Yesterday";
+    if (diff > 1 && diff <= 7) return `In ${diff} days`;
+    if (diff < 0) return `${Math.abs(diff)}d overdue`;
+    return "";
+  }
+
+  // ---------------------------------------------------------
+  // Derived data
+  // ---------------------------------------------------------
+  const datedAssessments = ASSESSMENTS.filter((a) => a.date);
+
+  function collisionMap() {
+    const map = {};
+    datedAssessments.forEach((a) => {
+      (map[a.date] = map[a.date] || []).push(a);
+    });
+    return map;
+  }
+  const COLLISIONS = collisionMap();
+
+  function isCollisionDay(date) {
+    return (COLLISIONS[date] || []).length > 1;
+  }
+
+  function courseAssessments(courseId) {
+    return ASSESSMENTS.filter((a) => a.courseId === courseId);
+  }
+
+  function courseGrade(courseId) {
+    const items = courseAssessments(courseId).filter(
+      (a) => a.points && getScore(a.id) !== undefined
+    );
+    const earned = items.reduce((sum, a) => sum + getScore(a.id), 0);
+    const possible = items.reduce((sum, a) => sum + a.points, 0);
+    if (possible === 0) return { pct: null, letter: null, earned: 0, possible: 0 };
+    const pct = (earned / possible) * 100;
+    const course = courseById[courseId];
+    let letter;
+    if (pct >= 90) letter = "A";
+    else if (pct >= 80) letter = "B";
+    else if (pct >= 70) letter = "C";
+    else letter = course.failLabel;
+    return { pct, letter, earned, possible };
+  }
+
+  function nextAssessmentFor(courseId) {
+    const today = todayDate();
+    return courseAssessments(courseId)
+      .filter((a) => a.date && parseDate(a.date) >= today && getStatus(a.id) !== "complete")
+      .sort((a, b) => parseDate(a.date) - parseDate(b.date))[0];
+  }
+
+  function nextAssessmentGlobal() {
+    const today = todayDate();
+    return datedAssessments
+      .filter((a) => parseDate(a.date) >= today && getStatus(a.id) !== "complete")
+      .sort((a, b) => parseDate(a.date) - parseDate(b.date))[0];
+  }
+
+  function firstFinalDate() {
+    const finals = ASSESSMENTS.filter((a) => a.type === "Final" && a.date);
+    if (!finals.length) return null;
+    return finals.map((a) => a.date).sort()[0];
+  }
+
+  // ---------------------------------------------------------
+  // Rendering helpers
+  // ---------------------------------------------------------
+  function el(tag, cls, html) {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (html !== undefined) e.innerHTML = html;
+    return e;
+  }
+
+  function typeSwatch(type) {
+    const meta = TYPE_META[type] || { color: "neutral", icon: "list" };
+    return `<div class="type-swatch pill-${meta.color}">${icon(meta.icon)}</div>`;
+  }
+
+  function statusCheckHtml(a) {
+    const status = getStatus(a.id);
+    const checked = status === "complete";
+    const statusCls = checked ? "checked" : status === "studying" ? "status-studying" : status === "ready" ? "status-ready" : "";
+    return `<button class="status-check ${statusCls}" data-status-toggle="${a.id}"
+      title="${STATUS_LABEL[status]} — click to advance" aria-label="Toggle complete for ${escapeAttr(a.name)}">${icon("check")}</button>`;
+  }
+
+  function escapeAttr(s) {
+    return String(s).replace(/"/g, "&quot;");
+  }
+  function escapeHtml(s) {
+    return String(s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;");
+  }
+
+  function flagHtml(a) {
+    if (!a.flagged) return "";
+    return `<div class="flag-note">${icon("warn")}<span>Date needs confirmation — ${escapeHtml(a.notes.replace(/^FLAG.?:?\s?-?\s?/i, ""))}</span></div>`;
+  }
+
+  function assessmentRow(a, opts) {
+    opts = opts || {};
+    const course = courseById[a.courseId];
+    const status = getStatus(a.id);
+    const rel = a.date ? relativeLabel(a.date) : "";
+    const collision = a.date && isCollisionDay(a.date);
+    const row = el("div", `assessment-row ${status === "complete" ? "is-complete" : ""}`);
+    row.innerHTML = `
+      ${statusCheckHtml(a)}
+      ${typeSwatch(a.type)}
+      <div class="assessment-main">
+        <div class="assessment-name">${escapeHtml(a.name)}</div>
+        <div class="assessment-meta">
+          ${!opts.hideCourse ? `<span class="pill pill-${course.color}"><span class="dot dot-${course.color}"></span>${course.short}</span>` : ""}
+          <span class="pill pill-neutral">${a.type}</span>
+          ${a.room ? `<span>${escapeHtml(a.room)}</span>` : ""}
+          ${collision ? `<span class="pill pill-coral">${icon("warn")} collision day</span>` : ""}
+        </div>
+        ${flagHtml(a)}
+      </div>
+      <div class="assessment-points">${a.points ? a.points + " pts" : "—"}</div>
+      <div class="assessment-date">${a.date ? fmtDate(a.date) : "TBD"}${rel ? `<span class="rel">${rel}</span>` : ""}</div>
+    `;
+    return row;
+  }
+
+  function renderList(container, items, opts) {
+    container.innerHTML = "";
+    if (!items.length) {
+      container.innerHTML = `<div class="empty-state">${icon("flower")}<p>Nothing here right now — enjoy the quiet.</p></div>`;
+      return;
+    }
+    const wrap = el("div", "assessment-list");
+    items.forEach((a) => wrap.appendChild(assessmentRow(a, opts)));
+    container.appendChild(wrap);
+  }
+
+  // ---------------------------------------------------------
+  // Navigation / routing
+  // ---------------------------------------------------------
+  const PAGES = [
+    { id: "home", label: "Home", icon: "home", group: "" },
+    { id: "today", label: "Today", icon: "today", group: "" },
+    { id: "week", label: "This week", icon: "week", group: "" },
+    { id: "calendar", label: "Calendar", icon: "calendar", group: "" },
+    { id: "assessments", label: "All assessments", icon: "list", group: "" },
+    { id: "collisions", label: "Collision days", icon: "flower", group: "" },
+    { id: "courses-hdr", label: "Courses", group: "hdr" },
+    ...COURSES.map((c) => ({ id: `course-${c.id}`, label: c.short, icon: c.icon, group: "course", courseId: c.id })),
+    { id: "labprep", label: "Lab & practical prep", icon: "flask", group: "" },
+    { id: "grades", label: "Grade tracker", icon: "grade", group: "" },
+    { id: "finals", label: "Finals hub", icon: "finals", group: "" },
+    { id: "notesres", label: "Notes & resources", icon: "notes", group: "" },
+  ];
+
+  function buildSidebar() {
+    const nav = document.getElementById("sidebarNav");
+    nav.innerHTML = "";
+    let currentGroup = null;
+    PAGES.forEach((p) => {
+      if (p.group === "hdr") {
+        const label = el("div", "nav-label", p.label);
+        nav.appendChild(el("div", "nav-group")).appendChild(label);
+        return;
+      }
+      const item = el(
+        "div",
+        "nav-item",
+        `${icon(p.icon, "nav-icon")}<span>${p.label}</span>`
+      );
+      item.dataset.page = p.id;
+      item.tabIndex = 0;
+      item.addEventListener("click", () => navigate(p.id));
+      item.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); navigate(p.id); }
+      });
+      nav.appendChild(item);
+    });
+  }
+
+  // ---------------------------------------------------------
+  // V2 — sidebar tools: dusk mode + ambient sound (Web Audio, no files)
+  // ---------------------------------------------------------
+  let ambientCtx = null, ambientNodes = null, ambientOn = false;
+
+  function toggleTheme() {
+    STATE.theme = STATE.theme === "dusk" ? "day" : "dusk";
+    document.body.dataset.theme = STATE.theme;
+    persist();
+    updateToolButtons();
+  }
+
+  function startAmbient() {
+    if (ambientCtx) return;
+    try {
+      ambientCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const gain = ambientCtx.createGain();
+      gain.gain.value = 0.035;
+      gain.connect(ambientCtx.destination);
+      // gentle layered tones — a gentle wash, not a melody
+      const freqs = [196, 246.9, 293.7]; // G3, B3, D4 — soft open triad
+      const oscs = freqs.map((f, i) => {
+        const o = ambientCtx.createOscillator();
+        o.type = "sine";
+        o.frequency.value = f;
+        const g = ambientCtx.createGain();
+        g.gain.value = 0.5 / (i + 1);
+        o.connect(g);
+        g.connect(gain);
+        o.start();
+        return o;
+      });
+      // slow amplitude drift so it breathes like waves, not a drone
+      const lfo = ambientCtx.createOscillator();
+      lfo.frequency.value = 0.08;
+      const lfoGain = ambientCtx.createGain();
+      lfoGain.gain.value = 0.015;
+      lfo.connect(lfoGain);
+      lfoGain.connect(gain.gain);
+      lfo.start();
+      ambientNodes = { gain, oscs, lfo };
+      ambientOn = true;
+    } catch (e) {
+      showToast("Ambient sound isn't available in this browser.");
+    }
+  }
+  function stopAmbient() {
+    if (ambientCtx) {
+      ambientCtx.close();
+      ambientCtx = null;
+      ambientNodes = null;
+    }
+    ambientOn = false;
+  }
+  function toggleAmbient() {
+    if (ambientOn) stopAmbient(); else startAmbient();
+    updateToolButtons();
+  }
+
+  function updateToolButtons() {
+    const themeBtn = document.getElementById("toolTheme");
+    const soundBtn = document.getElementById("toolSound");
+    if (themeBtn) {
+      themeBtn.classList.toggle("is-on", STATE.theme === "dusk");
+      themeBtn.innerHTML = STATE.theme === "dusk" ? icon("sunSmall") : icon("moon");
+      themeBtn.title = STATE.theme === "dusk" ? "Switch to day mode" : "Switch to evening mode";
+    }
+    if (soundBtn) {
+      soundBtn.classList.toggle("is-on", ambientOn);
+      soundBtn.title = ambientOn ? "Turn off ambient sound" : "Play gentle ambient sound";
+    }
+  }
+
+  function buildSidebarTools() {
+    const mount = document.getElementById("sidebarTools");
+    if (!mount) return;
+    mount.innerHTML = `
+      <button class="tool-btn" id="toolTheme" title="Toggle evening mode">${icon("moon")}</button>
+      <button class="tool-btn" id="toolSound" title="Play gentle ambient sound">${icon("music")}</button>
+    `;
+    document.getElementById("toolTheme").addEventListener("click", toggleTheme);
+    document.getElementById("toolSound").addEventListener("click", toggleAmbient);
+    updateToolButtons();
+  }
+
+  // ---------------------------------------------------------
+  // V3 — sidebar handwritten note (data-driven, matches approved mockup)
+  // ---------------------------------------------------------
+  function buildSidebarHandwritten() {
+    const mount = document.getElementById("sidebarHandwritten");
+    if (!mount) return;
+    const totalCollisionDays = Object.values(COLLISIONS).filter((v) => v.length > 1).length;
+    const completed = ASSESSMENTS.filter((a) => getStatus(a.id) === "complete").length;
+    const msg = completed > 0
+      ? `you've already<br/>finished ${completed} thing${completed === 1 ? "" : "s"}<br/>this term —<br/>keep going. 🌿`
+      : `${totalCollisionDays} collision days<br/>this term, and you'll<br/>get through every<br/>one. 🌿`;
+    mount.innerHTML = `<div class="handwritten-note">${msg}</div>`;
+  }
+
+  // ---------------------------------------------------------
+  // V2 — floating leaf field (ambient decoration, pointer-events:none)
+  // ---------------------------------------------------------
+  function buildLeafField() {
+    const field = document.getElementById("leafField");
+    if (!field || prefersReducedMotion()) return;
+    const leafSvg = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 20c8-1 14-7 15-15C11 6 5 12 4 20Z"/></svg>';
+    for (let i = 0; i < 6; i++) {
+      const leaf = document.createElement("div");
+      leaf.className = "floating-leaf";
+      leaf.innerHTML = leafSvg;
+      leaf.style.left = (Math.random() * 96) + "vw";
+      leaf.style.top = "-40px";
+      leaf.style.animationDuration = (28 + Math.random() * 20) + "s";
+      leaf.style.animationDelay = (Math.random() * 25) + "s";
+      field.appendChild(leaf);
+    }
+  }
+
+  function navigate(pageId) {
+    document.querySelectorAll(".page").forEach((p) => p.classList.remove("active"));
+    document.querySelectorAll(".nav-item").forEach((n) => n.classList.remove("active"));
+    const target = document.getElementById("page-" + pageId);
+    const navItem = document.querySelector(`.nav-item[data-page="${pageId}"]`);
+    if (target) target.classList.add("active");
+    if (navItem) navItem.classList.add("active");
+    STATE.lastPage = pageId;
+    persist();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    closeMobileSidebar();
+    renderPage(pageId);
+    buildSidebarHandwritten();
+  }
+
+  function renderPage(pageId) {
+    if (pageId === "home") renderHome();
+    else if (pageId === "today") renderToday();
+    else if (pageId === "week") renderWeek();
+    else if (pageId === "calendar") renderCalendar();
+    else if (pageId === "assessments") renderAllAssessments();
+    else if (pageId === "collisions") renderCollisions();
+    else if (pageId === "labprep") renderLabPrep();
+    else if (pageId === "grades") renderGradeTracker();
+    else if (pageId === "finals") renderFinalsHub();
+    else if (pageId === "notesres") renderNotes();
+    else if (pageId.startsWith("course-")) renderCoursePage(pageId.replace("course-", ""));
+  }
+
+  function closeMobileSidebar() {
+    document.getElementById("sidebar").classList.remove("open");
+    document.getElementById("sidebarScrim").classList.remove("show");
+  }
+
+  // ---------------------------------------------------------
+  // Page: Home
+  // ---------------------------------------------------------
+  function renderHome() {
+    const page = document.getElementById("page-home");
+    const today = todayDate();
+    const upcoming = datedAssessments
+      .filter((a) => parseDate(a.date) >= today && getStatus(a.id) !== "complete")
+      .sort((a, b) => parseDate(a.date) - parseDate(b.date))
+      .slice(0, 6);
+
+    const nextFinal = firstFinalDate();
+    const daysToFinals = nextFinal ? daysBetween(today, parseDate(nextFinal)) : null;
+
+    const overdue = datedAssessments.filter(
+      (a) => parseDate(a.date) < today && getStatus(a.id) !== "complete"
+    ).length;
+
+    const totalCollisionDays = Object.values(COLLISIONS).filter((v) => v.length > 1).length;
+
+    // --- V2 additions (purely additive, reuse existing helpers) ---
+    const todayIso = isoFromDate(today);
+    const todaysFocus = datedAssessments.filter((a) => a.date === todayIso);
+    const nextExamGlobal = datedAssessments
+      .filter((a) => (a.type === "Exam" || a.type === "Final") && parseDate(a.date) >= today && getStatus(a.id) !== "complete")
+      .sort((a, b) => parseDate(a.date) - parseDate(b.date))[0];
+    const streak = computeStreak();
+    const progressPct = termProgressPercent();
+    const completedCount = ASSESSMENTS.filter((a) => getStatus(a.id) === "complete").length;
+    const weekEnd = new Date(today); weekEnd.setDate(weekEnd.getDate() + 7);
+    const thisWeekCount = datedAssessments.filter((a) => { const d = parseDate(a.date); return d >= today && d <= weekEnd; }).length;
+    const quote = dailyQuote();
+    const verse = todaysVerse();
+    const displayName = STATE.userName || "";
+
+    page.innerHTML = `
+      <div class="hero reveal">
+        <svg class="hero-bloom-left" viewBox="0 0 340 300" fill="none" aria-hidden="true">
+          <defs><filter id="softenHome1"><feGaussianBlur stdDeviation="9"/></filter></defs>
+          <g filter="url(#softenHome1)">
+            <ellipse cx="120" cy="90" rx="70" ry="58" fill="#dd977f" opacity="0.26"/>
+            <ellipse cx="70" cy="130" rx="55" ry="48" fill="#e8b39c" opacity="0.22"/>
+            <ellipse cx="170" cy="60" rx="50" ry="42" fill="#86ab97" opacity="0.20"/>
+            <ellipse cx="60" cy="60" rx="40" ry="34" fill="#a7af86" opacity="0.20"/>
+          </g>
+          <g stroke="#b5624a" stroke-width="1.6" fill="none" opacity="0.85">
+            <circle cx="120" cy="80" r="17"/>
+            <path d="M120 80c-14-6-22-18-20-30 12 2 22 12 26 26M120 80c14-6 22-18 20-30-12 2-22 12-26 26M120 80c-6-14-4-26 6-36 8 8 10 22 4 32M120 80c6-14 4-26-6-36-8 8-10 22-4 32"/>
+          </g>
+          <g stroke="#557a63" stroke-width="1.5" fill="none" opacity="0.85">
+            <path d="M70 260V130"/>
+            <path d="M70 150c-16-6-28-4-36 8 14 4 28 2 36-8ZM70 170c16-6 28-4 36 8-14 4-28 2-36-8ZM70 190c-16-6-28-4-36 8 14 4 28 2 36-8ZM70 210c16-6 28-4 36 8-14 4-28 2-36-8Z"/>
+          </g>
+          <g stroke="#8a5a3f" stroke-width="1.4" fill="none" opacity="0.8">
+            <circle cx="185" cy="55" r="10"/><circle cx="175" cy="45" r="8"/><circle cx="197" cy="47" r="8"/>
+            <path d="M185 65v40"/>
+          </g>
+        </svg>
+        <svg class="hero-bloom-right" viewBox="0 0 380 320" fill="none" aria-hidden="true">
+          <defs><filter id="softenHome2"><feGaussianBlur stdDeviation="10"/></filter></defs>
+          <g filter="url(#softenHome2)">
+            <ellipse cx="260" cy="220" rx="90" ry="70" fill="#8ba7b9" opacity="0.18"/>
+            <ellipse cx="200" cy="260" rx="70" ry="55" fill="#d6b981" opacity="0.20"/>
+          </g>
+          <g stroke="#4f7286" stroke-width="1.4" fill="none" opacity="0.7">
+            <path d="M150 300c4-60 16-100 22-140M190 300c4-70 20-110 26-150M230 300c4-50 12-85 8-120"/>
+          </g>
+        </svg>
+        <div class="hero-text with-bloom">
+          <h2>${timeGreeting()}${displayName ? `, <span class="script hero-greeting-name" id="heroName" contenteditable="true" spellcheck="false">${escapeHtml(displayName)}</span>` : ` <span class="script hero-greeting-name" id="heroName" contenteditable="true" spellcheck="false" style="color:var(--ink-faint);">add your name</span>`}.</h2>
+          <p class="sub">One assignment at a time. Here's where things stand, ${today.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" })}.</p>
+          <div class="quote-line">"${escapeHtml(quote.text)}" <span class="attr">— ${escapeHtml(quote.by)}</span></div>
+        </div>
+        ${daysToFinals !== null ? `
+        <div class="countdown-wrap">
+          <div class="countdown-medallion">
+            <div class="num" id="homeCountdownNum">0</div>
+            <div class="lbl">days to first final</div>
+          </div>
+        </div>` : ""}
+      </div>
+
+      <div class="grid grid-4" style="margin-bottom: 20px;">
+        <div class="fcard" data-nav="today">
+          <span class="fc-emoji">🌼</span>
+          <div class="fc-label">Today's focus</div>
+          <div class="fc-value" id="fcToday">0</div>
+          <div class="fc-sub">${todaysFocus.length ? "due today" : "nothing due today"}</div>
+        </div>
+        <div class="fcard" data-nav="${nextExamGlobal ? "course-" + nextExamGlobal.courseId : "assessments"}">
+          <span class="fc-emoji">📚</span>
+          <div class="fc-label">Next exam</div>
+          <div class="fc-value" style="font-size:16px;line-height:1.3;">${nextExamGlobal ? escapeHtml(nextExamGlobal.name) : "None scheduled"}</div>
+          <div class="fc-sub">${nextExamGlobal ? fmtDate(nextExamGlobal.date) : ""}</div>
+        </div>
+        <div class="fcard" data-nav="grades">
+          ${streak > 0 ? `<div class="note-tag">${streak}d!</div>` : ""}
+          <span class="fc-emoji">🪴</span>
+          <div class="fc-label">Study streak</div>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div class="fc-value" id="fcStreak">0</div>
+            ${plantStageSvg(progressPct)}
+          </div>
+          <div class="fc-sub">days in a row</div>
+        </div>
+        <div class="fcard" data-nav="grades">
+          <span class="fc-emoji">📈</span>
+          <div class="fc-label">Trimester progress</div>
+          <div class="fc-value" id="fcProgress">0%</div>
+          <div class="fc-sub">of assessments complete</div>
+        </div>
+      </div>
+
+      <div class="grid grid-3" style="margin-bottom: 26px;">
+        <div class="fcard" data-nav="assessments">
+          <span class="fc-emoji">⭐</span>
+          <div class="fc-label">Completed assignments</div>
+          <div class="fc-value" id="fcCompleted">0</div>
+          <div class="fc-sub">out of ${ASSESSMENTS.length} total</div>
+        </div>
+        <div class="fcard" data-nav="finals">
+          <span class="fc-emoji">🌊</span>
+          <div class="fc-label">Countdown to finals</div>
+          <div class="fc-value" id="fcFinals">—</div>
+          <div class="fc-sub">${totalCollisionDays} collision days this term</div>
+          <svg class="corner-sprig" viewBox="0 0 60 60" fill="none" stroke="#8ba7b9" stroke-width="1.4" aria-hidden="true">
+            <path d="M6 50c8-16 16-20 18-38M20 50c8-14 14-18 16-34M34 50c6-12 10-15 10-28"/>
+          </svg>
+        </div>
+        <div class="fcard" data-nav="week">
+          <span class="fc-emoji">📅</span>
+          <div class="fc-label">This week</div>
+          <div class="fc-value" id="fcWeek">0</div>
+          <div class="fc-sub">${overdue ? overdue + " overdue" : "all caught up"}</div>
+        </div>
+      </div>
+
+      <div class="section-title">${icon("week", "sti")} Coming up</div>
+      <div id="homeUpcoming"></div>
+
+      <div class="section-title" style="margin-top:26px;">${icon("sparkleIcon", "sti")} Verse of the day</div>
+      <div class="quote-card" style="margin-bottom: 8px;">
+        <blockquote>"${escapeHtml(verse.text)}"</blockquote>
+        <cite>${escapeHtml(verse.by)}</cite>
+      </div>
+
+      ${tornDividerHtml()}
+
+      <div class="section-title">${icon("book", "sti")} Your courses</div>
+      <div class="grid grid-3" id="homeCourses"></div>
+    `;
+
+    // Editable display name — saved to localStorage, purely additive
+    const nameEl = document.getElementById("heroName");
+    if (nameEl) {
+      nameEl.addEventListener("blur", () => {
+        const val = nameEl.textContent.trim();
+        STATE.userName = val === "click to add your name" ? "" : val;
+        persist();
+      });
+      nameEl.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); nameEl.blur(); } });
+    }
+
+    // Animated counters
+    if (daysToFinals !== null) animateCounter(document.getElementById("homeCountdownNum"), Math.max(0, daysToFinals));
+    animateCounter(document.getElementById("fcToday"), todaysFocus.length);
+    animateCounter(document.getElementById("fcStreak"), streak);
+    animateCounter(document.getElementById("fcProgress"), progressPct, { decimals: 0, suffix: "%" });
+    animateCounter(document.getElementById("fcCompleted"), completedCount);
+    animateCounter(document.getElementById("fcWeek"), thisWeekCount);
+    const finalsEl = document.getElementById("fcFinals");
+    if (finalsEl && daysToFinals !== null) animateCounter(finalsEl, Math.max(0, daysToFinals), { suffix: "d" });
+
+    page.querySelectorAll("[data-nav]").forEach((c) => c.addEventListener("click", () => navigate(c.dataset.nav)));
+
+    renderList(document.getElementById("homeUpcoming"), upcoming);
+
+    const coursesWrap = document.getElementById("homeCourses");
+    coursesWrap.innerHTML = "";
+    COURSES.forEach((c, i) => {
+      const g = courseGrade(c.id);
+      const nxt = nextAssessmentFor(c.id);
+      const card = el("div", "ccard reveal");
+      card.style.animationDelay = (i * 0.05) + "s";
+      card.innerHTML = `
+        ${pressedBloomSvg(c.color)}
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+          <span class="pill pill-${c.color}"><span class="dot dot-${c.color}"></span>${c.code}</span>
+          ${g.pct !== null ? `<span class="grade-letter">${g.letter}</span>` : `<span style="color:var(--ink-faint);font-size:12px;">no grades yet</span>`}
+        </div>
+        <h3>${c.name}</h3>
+        <p>${nxt ? `Next: ${escapeHtml(nxt.name)} · ${fmtDate(nxt.date)}` : "Nothing scheduled"}</p>
+      `;
+      card.addEventListener("click", () => navigate(`course-${c.id}`));
+      coursesWrap.appendChild(card);
+    });
+  }
+
+  // ---------------------------------------------------------
+  // Page: Today
+  // ---------------------------------------------------------
+  function renderToday() {
+    const page = document.getElementById("page-today");
+    const today = todayDate();
+    const todayIso = isoFromDate(today);
+    const items = datedAssessments.filter((a) => a.date === todayIso);
+    const collision = isCollisionDay(todayIso);
+    const q = dailyQuote();
+
+    page.innerHTML = `
+      <div class="page-header">
+        <div>
+          <h2>Today</h2>
+          <p class="page-subtitle">${today.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" })}</p>
+        </div>
+      </div>
+      ${collision ? `<div class="collision-banner">${icon("warn")}<span>More than one thing is due today — take a breath and tackle them one at a time.</span></div>` : ""}
+      <div class="grid grid-2" style="align-items:start;margin-bottom:22px;">
+        <div>
+          <div id="todayList"></div>
+          ${!items.length ? `<div class="quote-card" style="margin-top:14px;"><blockquote>${escapeHtml(q.text)}</blockquote><cite>— ${escapeHtml(q.by)}</cite></div>` : ""}
+        </div>
+        <div class="timer-widget">
+          <div class="section-title" style="justify-content:center;">${icon("timer", "sti")} Study timer</div>
+          <div class="timer-display" id="timerDisplay">25:00</div>
+          <div class="timer-controls">
+            <button class="btn btn-primary" id="timerStartPause">Start</button>
+            <button class="btn" id="timerReset">Reset</button>
+          </div>
+          <p style="font-size:11.5px;margin-top:12px;margin-bottom:0;">One focused session at a time.</p>
+        </div>
+      </div>
+    `;
+    renderList(document.getElementById("todayList"), items);
+    wireStudyTimer();
+  }
+
+  // ---------------------------------------------------------
+  // V2 — study timer (simple 25:00 countdown, resets on reload by design)
+  // ---------------------------------------------------------
+  let timerInterval = null, timerSeconds = 25 * 60, timerRunning = false;
+  function wireStudyTimer() {
+    const display = document.getElementById("timerDisplay");
+    const startBtn = document.getElementById("timerStartPause");
+    const resetBtn = document.getElementById("timerReset");
+    if (!display) return;
+    function draw() {
+      const m = Math.floor(timerSeconds / 60);
+      const s = timerSeconds % 60;
+      display.textContent = `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+    draw();
+    startBtn.addEventListener("click", () => {
+      if (timerRunning) {
+        clearInterval(timerInterval);
+        timerRunning = false;
+        startBtn.textContent = "Start";
+      } else {
+        timerRunning = true;
+        startBtn.textContent = "Pause";
+        timerInterval = setInterval(() => {
+          timerSeconds = Math.max(0, timerSeconds - 1);
+          draw();
+          if (timerSeconds === 0) {
+            clearInterval(timerInterval);
+            timerRunning = false;
+            startBtn.textContent = "Start";
+            showToast("Session complete — take a real break. 🌿");
+          }
+        }, 1000);
+      }
+    });
+    resetBtn.addEventListener("click", () => {
+      clearInterval(timerInterval);
+      timerRunning = false;
+      timerSeconds = 25 * 60;
+      startBtn.textContent = "Start";
+      draw();
+    });
+  }
+
+  function isoFromDate(d) {
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  }
+
+  // ---------------------------------------------------------
+  // Page: This Week
+  // ---------------------------------------------------------
+  function renderWeek() {
+    const page = document.getElementById("page-week");
+    const today = todayDate();
+    const weekEnd = new Date(today);
+    weekEnd.setDate(weekEnd.getDate() + 7);
+    const items = datedAssessments
+      .filter((a) => {
+        const d = parseDate(a.date);
+        return d >= today && d <= weekEnd;
+      })
+      .sort((a, b) => parseDate(a.date) - parseDate(b.date));
+
+    const overdue = datedAssessments
+      .filter((a) => parseDate(a.date) < today && getStatus(a.id) !== "complete")
+      .sort((a, b) => parseDate(a.date) - parseDate(b.date));
+
+    page.innerHTML = `
+      <div class="page-header">
+        <div><h2>This week</h2><p class="page-subtitle">${fmtDate(isoFromDate(today))} – ${fmtDate(isoFromDate(weekEnd))}</p></div>
+      </div>
+      ${overdue.length ? `<div class="section-title" style="color:var(--danger)">${icon("warn", "sti")} Overdue</div><div id="weekOverdue" style="margin-bottom:24px;"></div>` : ""}
+      <div class="section-title">${icon("week", "sti")} Due within 7 days</div>
+      <div id="weekList"></div>
+    `;
+    if (overdue.length) renderList(document.getElementById("weekOverdue"), overdue);
+    renderList(document.getElementById("weekList"), items);
+  }
+
+  // ---------------------------------------------------------
+  // Page: Calendar
+  // ---------------------------------------------------------
+  let calMonth = 6; // July = 6 (0-indexed), term starts July 2026
+  let calYear = 2026;
+
+  function renderCalendar() {
+    const page = document.getElementById("page-calendar");
+    page.innerHTML = `
+      <div class="page-header"><div><h2>Term calendar</h2><p class="page-subtitle">Every course, one view</p></div></div>
+      <div class="calendar-month-nav">
+        <button id="calPrev" aria-label="Previous month">${icon("chevLeft")}</button>
+        <h3 id="calMonthLabel"></h3>
+        <button id="calNext" aria-label="Next month">${icon("chevRight")}</button>
+      </div>
+      <div class="calendar-grid" id="calGrid"></div>
+      ${tornDividerHtml()}
+      <div class="section-title">${icon("book", "sti")} Course key</div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;" id="calLegend"></div>
+    `;
+    document.getElementById("calPrev").addEventListener("click", () => { calMonth--; if (calMonth < 0) { calMonth = 11; calYear--; } drawCalendar(); });
+    document.getElementById("calNext").addEventListener("click", () => { calMonth++; if (calMonth > 11) { calMonth = 0; calYear++; } drawCalendar(); });
+    const legend = document.getElementById("calLegend");
+    legend.innerHTML = COURSES.map((c) => `<span class="pill pill-${c.color}"><span class="dot dot-${c.color}"></span>${c.short}</span>`).join("");
+    drawCalendar();
+  }
+
+  function drawCalendar() {
+    const label = document.getElementById("calMonthLabel");
+    const grid = document.getElementById("calGrid");
+    const monthNames = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+    label.textContent = `${monthNames[calMonth]} ${calYear}`;
+    grid.innerHTML = "";
+    ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].forEach((d) => grid.appendChild(el("div", "calendar-weekday", d)));
+
+    const firstOfMonth = new Date(calYear, calMonth, 1);
+    const startOffset = firstOfMonth.getDay();
+    const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+    const today = todayDate();
+
+    for (let i = 0; i < startOffset; i++) {
+      grid.appendChild(el("div", "calendar-cell other-month"));
+    }
+    for (let d = 1; d <= daysInMonth; d++) {
+      const dateObj = new Date(calYear, calMonth, d);
+      const iso = isoFromDate(dateObj);
+      const items = COLLISIONS[iso] || [];
+      const cell = el("div", `calendar-cell ${isoFromDate(today) === iso ? "is-today" : ""} ${items.length > 1 ? "has-collision" : ""}`);
+      cell.innerHTML = `<div class="daynum">${d}</div>` + items.slice(0, 3).map((a) => {
+        const c = courseById[a.courseId];
+        return `<div class="calendar-chip pill-${c.color}" title="${escapeAttr(a.name)}" data-open-assessment="${a.id}">${escapeHtml(a.name)}</div>`;
+      }).join("") + (items.length > 3 ? `<div style="font-size:10px;color:var(--ink-faint);">+${items.length - 3} more</div>` : "");
+      grid.appendChild(cell);
+    }
+    grid.querySelectorAll("[data-open-assessment]").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const a = ASSESSMENTS.find((x) => x.id === chip.dataset.openAssessment);
+        if (a) navigate(`course-${a.courseId}`);
+      });
+    });
+  }
+
+  // ---------------------------------------------------------
+  // Page: All Assessments (search / filter / sort)
+  // ---------------------------------------------------------
+  let assessmentFilters = { search: "", course: "all", type: "all", status: "all", sort: "date-asc" };
+
+  function renderAllAssessments() {
+    const page = document.getElementById("page-assessments");
+    page.innerHTML = `
+      <div class="page-header"><div><h2>All assessments</h2><p class="page-subtitle">${ASSESSMENTS.length} items across the term</p></div></div>
+      <div class="toolbar">
+        <div class="search-box">${icon("search")}<input type="text" id="aSearch" placeholder="Search assessments…" /></div>
+        <select class="filter-select" id="aCourse"><option value="all">All courses</option>${COURSES.map((c) => `<option value="${c.id}">${c.short}</option>`).join("")}</select>
+        <select class="filter-select" id="aType"><option value="all">All types</option>${Object.keys(TYPE_META).map((t) => `<option value="${t}">${t}</option>`).join("")}</select>
+        <select class="filter-select" id="aStatus"><option value="all">All statuses</option>${STATUS_ORDER.map((s) => `<option value="${s}">${STATUS_LABEL[s]}</option>`).join("")}</select>
+        <select class="sort-select" id="aSort">
+          <option value="date-asc">Date (earliest first)</option>
+          <option value="date-desc">Date (latest first)</option>
+          <option value="points-desc">Weight (highest first)</option>
+          <option value="name-asc">Name (A–Z)</option>
+        </select>
+      </div>
+      <div id="aResultsCount" style="font-size:12.5px;color:var(--ink-faint);margin-bottom:12px;"></div>
+      <div id="aList"></div>
+    `;
+    const $ = (id) => document.getElementById(id);
+    $("aSearch").value = assessmentFilters.search;
+    $("aCourse").value = assessmentFilters.course;
+    $("aType").value = assessmentFilters.type;
+    $("aStatus").value = assessmentFilters.status;
+    $("aSort").value = assessmentFilters.sort;
+
+    $("aSearch").addEventListener("input", (e) => { assessmentFilters.search = e.target.value; drawAssessmentList(); });
+    $("aCourse").addEventListener("change", (e) => { assessmentFilters.course = e.target.value; drawAssessmentList(); });
+    $("aType").addEventListener("change", (e) => { assessmentFilters.type = e.target.value; drawAssessmentList(); });
+    $("aStatus").addEventListener("change", (e) => { assessmentFilters.status = e.target.value; drawAssessmentList(); });
+    $("aSort").addEventListener("change", (e) => { assessmentFilters.sort = e.target.value; drawAssessmentList(); });
+
+    drawAssessmentList();
+  }
+
+  function drawAssessmentList() {
+    const f = assessmentFilters;
+    let items = ASSESSMENTS.filter((a) => {
+      if (f.search && !a.name.toLowerCase().includes(f.search.toLowerCase())) return false;
+      if (f.course !== "all" && a.courseId !== f.course) return false;
+      if (f.type !== "all" && a.type !== f.type) return false;
+      if (f.status !== "all" && getStatus(a.id) !== f.status) return false;
+      return true;
+    });
+    items.sort((a, b) => {
+      if (f.sort === "date-asc") return (a.date || "9999") < (b.date || "9999") ? -1 : 1;
+      if (f.sort === "date-desc") return (a.date || "0000") > (b.date || "0000") ? -1 : 1;
+      if (f.sort === "points-desc") return (b.points || 0) - (a.points || 0);
+      if (f.sort === "name-asc") return a.name.localeCompare(b.name);
+      return 0;
+    });
+    document.getElementById("aResultsCount").textContent = `${items.length} of ${ASSESSMENTS.length} shown`;
+    renderList(document.getElementById("aList"), items);
+  }
+
+  // ---------------------------------------------------------
+  // Page: Collision Days
+  // ---------------------------------------------------------
+  function renderCollisions() {
+    const page = document.getElementById("page-collisions");
+    const days = Object.keys(COLLISIONS).filter((d) => COLLISIONS[d].length > 1).sort();
+    page.innerHTML = `
+      <div class="page-header"><div><h2>Collision days</h2><p class="page-subtitle">${days.length} days this term have two or more things due — a gentle heads up, not an alarm</p></div></div>
+      <div id="collisionList"></div>
+    `;
+    const wrap = document.getElementById("collisionList");
+    if (!days.length) {
+      wrap.innerHTML = `<div class="empty-state">${icon("flower")}<p>No collisions found.</p></div>`;
+      return;
+    }
+    days.forEach((day) => {
+      const items = COLLISIONS[day];
+      const card = el("div", "card collision-day-card", "");
+      card.style.marginBottom = "16px";
+      const dateObj = parseDate(day);
+      card.innerHTML = `<h3 style="font-size:18px;margin-bottom:4px;">${dateObj.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" })}</h3>
+        <p style="font-size:12.5px;margin-bottom:14px;">${items.length} items due</p>`;
+      const list = el("div", "assessment-list");
+      items.forEach((a) => list.appendChild(assessmentRow(a)));
+      card.appendChild(list);
+      wrap.appendChild(card);
+    });
+  }
+
+  // ---------------------------------------------------------
+  // Page: Course pages
+  // ---------------------------------------------------------
+  const COURSE_DECOR = {
+    biochem: "fern", grossanat: "driftwood", pathology: "eucalyptus",
+    chirotheory: "wildflowerSprig", spinalanat: "shellPair", palpation: "seaOats", physio: "fern"
+  };
+
+  function renderCoursePage(courseId) {
+    const c = courseById[courseId];
+    const page = document.getElementById("page-course-" + courseId);
+    const items = courseAssessments(courseId).sort((a, b) => (a.date || "9999") < (b.date || "9999") ? -1 : 1);
+    const grade = courseGrade(courseId);
+    const nxt = nextAssessmentFor(courseId);
+    const ringColor = `var(--${c.color}-deep)`;
+
+    page.innerHTML = `
+      <div class="course-banner reveal" style="background: linear-gradient(135deg, var(--${c.color}-bg), var(--card) 70%);">
+        ${decor(COURSE_DECOR[courseId] || "fern", "cb-deco", `color: var(--${c.color}-deep);`)}
+        <div class="cb-text">
+          <span class="pill pill-${c.color}"><span class="dot dot-${c.color}"></span>${c.code}</span>
+          <h2>${c.name}</h2>
+          <p class="page-subtitle">${c.format}</p>
+        </div>
+      </div>
+
+      <div class="course-header">
+        <div class="card hoverable">
+          <div class="section-title">${icon("feather", "sti")} Instructor & meeting details</div>
+          <div class="course-info-row"><span class="label">Instructor</span><span class="value">${c.instructor}</span></div>
+          <div class="course-info-row"><span class="label">Email</span><span class="value"><a href="mailto:${c.email}">${c.email}</a></span></div>
+          <div class="course-info-row"><span class="label">Office hours</span><span class="value">${c.officeHours}</span></div>
+          <div class="course-info-row"><span class="label">Meeting times</span><span class="value">${c.meetingTimes}</span></div>
+          <div class="course-info-row"><span class="label">Room</span><span class="value">${c.room}</span></div>
+          <div class="course-info-row"><span class="label">Total points</span><span class="value">${c.totalPoints}</span></div>
+          ${c.flagged ? `<div class="flag-note" style="margin-top:10px;">${icon("warn")}<span>Meeting time needs confirmation — syllabus says "see lab schedule," no fixed time listed. Check Brightspace for your section.</span></div>` : ""}
+          ${c.totalsNote ? `<div class="flag-note" style="margin-top:10px;">${icon("warn")}<span>${escapeHtml(c.totalsNote)}</span></div>` : ""}
+        </div>
+        <div class="card hoverable" style="display:flex;flex-direction:column;justify-content:space-between;">
+          <blockquote class="course-quote">"${c.gradingScaleText}"</blockquote>
+          <div style="margin-top:18px;">
+            <div class="section-title" style="margin-bottom:8px;">Current grade</div>
+            <div class="progress-ring-wrap">
+              <div style="position:relative;width:84px;height:84px;">
+                ${progressRingSvg(grade.pct || 0, ringColor, 84)}
+                <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:24px;font-weight:600;color:${grade.letter === c.failLabel ? "var(--danger)" : "var(--ink)"};">${grade.letter || "—"}</div>
+              </div>
+              <div class="progress-ring-label">
+                <div class="sub">${grade.pct !== null ? grade.pct.toFixed(1) + "% · " + grade.earned + "/" + grade.possible + " pts logged" : "No grades entered yet"}</div>
+              </div>
+            </div>
+          </div>
+          ${nxt ? `<div style="margin-top:14px;font-size:13px;color:var(--ink-soft);">Next up: <strong>${escapeHtml(nxt.name)}</strong> · ${fmtDate(nxt.date)}</div>` : `<div style="margin-top:14px;font-size:13px;color:var(--ink-faint);">Nothing left scheduled 🌿</div>`}
+        </div>
+      </div>
+
+      <details class="toggle-block" style="margin-bottom:14px;">
+        <summary>Required & optional materials</summary>
+        <ul>${c.materials.map((m) => `<li>${escapeHtml(m)}</li>`).join("")}</ul>
+      </details>
+
+      ${tornDividerHtml()}
+      <div class="section-title">${icon("list", "sti")} All assessments (${items.length})</div>
+      <div id="courseAssessmentList-${courseId}"></div>
+    `;
+    renderList(document.getElementById(`courseAssessmentList-${courseId}`), items, { hideCourse: true });
+  }
+
+  // ---------------------------------------------------------
+  // Page: Lab & Practical Prep
+  // ---------------------------------------------------------
+  const LAB_PREP = [
+    { courseId: "grossanat", name: "Gross Anatomy Lab Midterm", equip: ["Lab coat", "Closed-toe shoes", "Gloves"], warning: null, note: "Correct spelling required for full credit on structure ID." },
+    { courseId: "grossanat", name: "Gross Anatomy Lab Final", equip: ["Lab coat", "Closed-toe shoes", "Gloves"], warning: null, note: "Correct spelling required for full credit on structure ID." },
+    { courseId: "spinalanat", name: "Spinal Anatomy Lab Midterm", equip: ["Lab coat", "Pants (no shorts)", "Closed-toe shoes", "Exam gloves", "Probe"], warning: "No phones, tablets, or recording devices allowed — a reportable offense to the Office of Adjudication.", note: "Dry lab (Rm 4121) and wet lab (Rm 4115)." },
+    { courseId: "spinalanat", name: "Spinal Anatomy Lab Final", equip: ["Lab coat", "Pants (no shorts)", "Closed-toe shoes", "Exam gloves", "Probe"], warning: "No phones, tablets, or recording devices allowed — a reportable offense to the Office of Adjudication.", note: "Dry lab (Rm 4121) and wet lab (Rm 4115). Same day as Online Quiz 10." },
+    { courseId: "palpation", name: "OSCE – Pelvis Palpation", equip: ["Patient gown", "Skin marking pencil", "Towel (optional)"], warning: null, note: "Week 5, during assigned lab time." },
+    { courseId: "palpation", name: "OSCE – Thoracolumbar Palpation", equip: ["Patient gown", "Skin marking pencil", "Towel (optional)"], warning: null, note: "Week 9, during assigned lab time." },
+    { courseId: "palpation", name: "OSCE – Cervical Palpation", equip: ["Patient gown", "Skin marking pencil", "Towel (optional)"], warning: null, note: "Week 13. Same day as Gross Anatomy Lab Final and Pathology presentations begin." },
+  ];
+
+  function renderLabPrep() {
+    const page = document.getElementById("page-labprep");
+    page.innerHTML = `
+      <div class="page-header"><div><h2>Lab & practical prep</h2><p class="page-subtitle">Gear checks for every hands-on assessment</p></div></div>
+      <div class="grid grid-2" id="labPrepGrid"></div>
+    `;
+    const grid = document.getElementById("labPrepGrid");
+    LAB_PREP.forEach((lp) => {
+      const c = courseById[lp.courseId];
+      const matched = ASSESSMENTS.find((a) => a.name === lp.name);
+      const card = el("div", "card");
+      card.innerHTML = `
+        <span class="pill pill-${c.color}"><span class="dot dot-${c.color}"></span>${c.short}</span>
+        <h3 style="font-size:17px;margin:10px 0 4px;">${lp.name}</h3>
+        <p style="font-size:12.5px;margin-bottom:10px;">${matched ? fmtDate(matched.date) + " · " : ""}${lp.note}</p>
+        <div class="section-title" style="margin-bottom:6px;">Bring</div>
+        <div>${lp.equip.map((e) => `<span class="equip-tag">${e}</span>`).join("")}</div>
+        ${lp.warning ? `<div class="warning-callout">${icon("warn")}<span>${lp.warning}</span></div>` : ""}
+      `;
+      grid.appendChild(card);
+    });
+  }
+
+  // ---------------------------------------------------------
+  // Page: Grade Tracker
+  // ---------------------------------------------------------
+  function renderGradeTracker() {
+    const page = document.getElementById("page-grades");
+    page.innerHTML = `
+      <div class="page-header"><div><h2>Grade tracker</h2><p class="page-subtitle">Enter points earned as they're returned — everything else calculates itself</p></div></div>
+      <div class="grid grid-3" id="gradeOverview" style="margin-bottom:26px;"></div>
+      <div id="gradeCourseTables"></div>
+    `;
+    drawGradeOverview();
+
+    const tablesWrap = document.getElementById("gradeCourseTables");
+    tablesWrap.innerHTML = "";
+    COURSES.forEach((c) => {
+      const items = courseAssessments(c.id).filter((a) => a.points);
+      const section = el("div", "card");
+      section.style.marginBottom = "18px";
+      section.innerHTML = `<h3 style="font-size:18px;margin-bottom:10px;">${c.name}</h3>
+        <table class="grade-table">
+          <thead><tr><th>Assessment</th><th>Weight</th><th>Points possible</th><th>Score earned</th></tr></thead>
+          <tbody>${items.map((a) => {
+            const weight = ((a.points / c.totalPoints) * 100).toFixed(1);
+            const score = getScore(a.id);
+            return `<tr>
+              <td>${escapeHtml(a.name)}</td>
+              <td>${weight}%</td>
+              <td>${a.points}</td>
+              <td><input type="number" class="score-input" min="0" max="${a.points}" step="0.5" data-score-id="${a.id}" value="${score !== undefined ? score : ""}" placeholder="—" /></td>
+            </tr>`;
+          }).join("")}</tbody>
+        </table>`;
+      tablesWrap.appendChild(section);
+    });
+
+    // Update only the score in state + the summary cards on input — never rebuild
+    // the table itself, so the input the person is actively typing in keeps focus.
+    tablesWrap.querySelectorAll("[data-score-id]").forEach((inp) => {
+      inp.addEventListener("input", (e) => {
+        let val = e.target.value;
+        if (val !== "") {
+          const max = Number(e.target.max);
+          let num = Number(val);
+          if (!isNaN(num) && !isNaN(max)) {
+            if (num < 0) num = 0;
+            if (num > max) num = max;
+            if (num !== Number(val)) e.target.value = num;
+            val = num;
+          }
+        }
+        setScore(e.target.dataset.scoreId, val);
+        drawGradeOverview();
+      });
+    });
+  }
+
+  function drawGradeOverview() {
+    const overview = document.getElementById("gradeOverview");
+    if (!overview) return;
+    overview.innerHTML = "";
+    COURSES.forEach((c) => {
+      const g = courseGrade(c.id);
+      const card = el("div", "stat-card hoverable");
+      card.innerHTML = `
+        <div style="display:flex;align-items:center;gap:14px;">
+          <div style="position:relative;width:56px;height:56px;flex-shrink:0;">
+            ${progressRingSvg(g.pct || 0, `var(--${c.color}-deep)`, 56)}
+            <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:16px;font-weight:600;">${g.letter || "—"}</div>
+          </div>
+          <div>
+            <div class="stat-label">${c.short}</div>
+            <div class="stat-sub" style="margin-top:2px;">${g.pct !== null ? g.pct.toFixed(1) + "%  ·  " + g.earned + "/" + g.possible : "no grades yet"}</div>
+          </div>
+        </div>
+      `;
+      overview.appendChild(card);
+    });
+  }
+
+  // ---------------------------------------------------------
+  // Page: Finals Hub
+  // ---------------------------------------------------------
+  const FINALS_MESSAGES = [
+    "You've made it through every collision day so far — this is the last stretch.",
+    "Fifteen weeks of work, coming home to rest for a moment.",
+    "Every final on this list, you've already prepared for one exam at a time.",
+    "Almost the whole coastline crossed. A little further now.",
+  ];
+
+  function renderFinalsHub() {
+    const page = document.getElementById("page-finals");
+    const finals = ASSESSMENTS.filter((a) => a.type === "Final" && a.date).sort((a, b) => a.date.localeCompare(b.date));
+    const byDate = {};
+    finals.forEach((f) => (byDate[f.date] = byDate[f.date] || []).push(f));
+    const days = Object.keys(byDate).sort();
+    const today = todayDate();
+    const first = days[0] ? daysBetween(today, parseDate(days[0])) : null;
+    const termProgress = termProgressPercent();
+    const msg = FINALS_MESSAGES[dayOfYear() % FINALS_MESSAGES.length];
+
+    page.innerHTML = `
+      <div class="page-header"><div><h2>Finals hub</h2><p class="page-subtitle">${days.length} final exam days, spanning ${days.length ? fmtDate(days[0]) + " – " + fmtDate(days[days.length - 1]) : ""}</p></div></div>
+      ${first !== null ? `<div class="finals-hero reveal">
+        ${decor("seaOats", "cb-deco", "position:absolute;left:-10px;bottom:-10px;top:auto;right:auto;width:140px;color:var(--dustyblue-deep);")}
+        <div class="big-num" id="finalsBigNum">0</div>
+        <div class="big-label">days until your first final</div>
+        <p style="margin-top:10px;">Your first final is <strong>${escapeHtml(finals[0].name)}</strong> for ${courseById[finals[0].courseId].name}.</p>
+        <div class="finals-msg">"${msg}"</div>
+        <div class="finals-progress-track"><div class="finals-progress-fill" id="finalsProgressFill" style="width:0%"></div></div>
+        <p style="margin-top:8px;font-size:12px;">${termProgress.toFixed(0)}% of this term's assessments already marked complete</p>
+      </div>` : ""}
+      <div class="card" style="position:relative; margin-bottom:60px;">
+        <div class="finals-timeline" id="finalsTimeline"></div>
+        <div class="postcard" style="position:absolute; left:-14px; bottom:-46px; z-index:5;">
+          <div class="stamp">
+            <svg width="18" height="22" viewBox="0 0 20 24" fill="none" stroke="#8a6a3f" stroke-width="1"><path d="M2 20c5-1 9-5 10-14C7 6 3 10 2 20Z"/></svg>
+          </div>
+          <div class="cap">See you at graduation</div>
+          <div class="cap-sub">Palmer College · Class of 2026</div>
+        </div>
+      </div>
+    `;
+
+    const bigNum = document.getElementById("finalsBigNum");
+    if (bigNum) animateCounter(bigNum, Math.max(0, first));
+    const fill = document.getElementById("finalsProgressFill");
+    if (fill) requestAnimationFrame(() => { fill.style.width = termProgress + "%"; });
+
+    const timeline = document.getElementById("finalsTimeline");
+    days.forEach((day) => {
+      const items = byDate[day];
+      const d = parseDate(day);
+      const row = el("div", "finals-day");
+      row.innerHTML = `
+        <div class="finals-day-date">
+          <div class="dow">${d.toLocaleDateString("en-US", { weekday: "short" })}</div>
+          <div class="dom">${d.getDate()}</div>
+        </div>
+        <div class="finals-day-items">
+          ${items.length > 1 ? `<div class="pill pill-coral" style="width:fit-content;">${icon("warn")} ${items.length} finals this day</div>` : ""}
+          ${items.map((a) => {
+            const c = courseById[a.courseId];
+            return `<div style="display:flex;align-items:center;gap:8px;">
+              <span class="pill pill-${c.color}"><span class="dot dot-${c.color}"></span>${c.short}</span>
+              <span style="font-size:14px;">${escapeHtml(a.name)}</span>
+              <span style="font-size:12px;color:var(--ink-faint);">${a.room || ""}</span>
+            </div>`;
+          }).join("")}
+        </div>
+      `;
+      timeline.appendChild(row);
+    });
+  }
+
+  // ---------------------------------------------------------
+  // Page: Notes & Resources
+  // ---------------------------------------------------------
+  function renderNotes() {
+    const page = document.getElementById("page-notesres");
+    page.innerHTML = `
+      <div class="page-header"><div><h2>Notes & resources</h2><p class="page-subtitle">A quiet page for anything that doesn't fit elsewhere</p></div></div>
+      <div class="toolbar">
+        <select class="filter-select" id="notesScope">
+          <option value="global">General notes</option>
+          ${COURSES.map((c) => `<option value="${c.id}">${c.name}</option>`).join("")}
+        </select>
+      </div>
+      <textarea class="notes-area" id="notesArea" placeholder="Jot anything down — study strategies, reminders, questions for office hours…"></textarea>
+      <div class="save-indicator" id="saveIndicator">Autosaves as you type</div>
+
+      ${tornDividerHtml()}
+      <div class="section-title">${icon("sparkleIcon", "sti")} Daily encouragement</div>
+      <div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+        <span style="font-size:13.5px;color:var(--ink-soft);">Show an optional daily Bible verse instead of the study quote on Home and Today (hidden by default).</span>
+        <button class="btn ${STATE.showVerse ? "btn-primary" : ""}" id="verseToggle">${STATE.showVerse ? "Verse: on" : "Verse: off"}</button>
+      </div>
+
+      ${tornDividerHtml()}
+      <div class="section-title">${icon("warn", "sti")} Known data gaps this term</div>
+      <div class="assessment-list" id="flagSummary"></div>
+    `;
+    const scopeSel = document.getElementById("notesScope");
+    const area = document.getElementById("notesArea");
+    area.value = getNote(scopeSel.value);
+    scopeSel.addEventListener("change", () => { area.value = getNote(scopeSel.value); });
+    area.addEventListener("input", () => setNote(scopeSel.value, area.value));
+
+    document.getElementById("verseToggle").addEventListener("click", (e) => {
+      STATE.showVerse = !STATE.showVerse;
+      persist();
+      e.target.textContent = STATE.showVerse ? "Verse: on" : "Verse: off";
+      e.target.classList.toggle("btn-primary", STATE.showVerse);
+    });
+
+    const flagged = ASSESSMENTS.filter((a) => a.flagged);
+    const wrap = document.getElementById("flagSummary");
+    flagged.forEach((a) => wrap.appendChild(assessmentRow(a)));
+  }
+
+  // ---------------------------------------------------------
+  // Event delegation for status toggles (works across all pages)
+  // ---------------------------------------------------------
+  document.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-status-toggle]");
+    if (btn) {
+      const newStatus = cycleStatus(btn.dataset.statusToggle);
+      if (newStatus === "complete") triggerSparkle(btn);
+      renderPage(currentPageId());
+    }
+  });
+
+  function currentPageId() {
+    const active = document.querySelector(".page.active");
+    return active ? active.id.replace("page-", "") : "home";
+  }
+
+  // ---------------------------------------------------------
+  // Toast (small, quiet, for save errors)
+  // ---------------------------------------------------------
+  function showToast(msg) {
+    let t = document.getElementById("toast");
+    if (!t) {
+      t = el("div", "");
+      t.id = "toast";
+      t.style.cssText = "position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 18px;border-radius:30px;font-size:13px;z-index:100;box-shadow:var(--linen-shadow-lift);";
+      document.body.appendChild(t);
+    }
+    t.textContent = msg;
+    t.style.opacity = "1";
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(() => { t.style.opacity = "0"; }, 3500);
+  }
+
+  // ---------------------------------------------------------
+  // Mobile sidebar
+  // ---------------------------------------------------------
+  function initMobileNav() {
+    const openBtn = document.getElementById("mobileMenuBtn");
+    const scrim = document.getElementById("sidebarScrim");
+    const sidebar = document.getElementById("sidebar");
+    if (!openBtn) return;
+    openBtn.addEventListener("click", () => {
+      sidebar.classList.add("open");
+      scrim.classList.add("show");
+    });
+    scrim.addEventListener("click", closeMobileSidebar);
+  }
+
+  // ---------------------------------------------------------
+  // Build page shells (one <div class="page"> per nav target)
+  // ---------------------------------------------------------
+  function buildPageShells() {
+    const main = document.getElementById("mainContent");
+    PAGES.filter((p) => p.group !== "hdr").forEach((p) => {
+      const div = el("div", "page");
+      div.id = "page-" + p.id;
+      main.appendChild(div);
+    });
+  }
+
+  // ---------------------------------------------------------
+  // Init
+  // ---------------------------------------------------------
+  function init() {
+    document.body.dataset.theme = STATE.theme || "day";
+    buildPageShells();
+    buildSidebar();
+    buildSidebarTools();
+    buildLeafField();
+    initMobileNav();
+
+    // quick localStorage sanity check
+    try {
+      localStorage.setItem("__pc_test__", "1");
+      localStorage.removeItem("__pc_test__");
+    } catch (e) {
+      showToast("Your browser is blocking local storage — progress won't be saved this session.");
+    }
+
+    navigate(STATE.lastPage && document.getElementById("page-" + STATE.lastPage) ? STATE.lastPage : "home");
+  }
+
+  document.addEventListener("DOMContentLoaded", init);
+})();
+
+</script>
+</body>
+</html>
